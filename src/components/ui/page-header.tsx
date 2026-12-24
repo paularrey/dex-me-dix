@@ -29,7 +29,7 @@ export function PageHeader({
   return (
     <section
       className={cn(
-        "grain relative overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-crimson-900 pb-16 pt-32 text-white md:pb-20 md:pt-40",
+        "dark-surface grain relative overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-crimson-900 pb-16 pt-32 text-white md:pb-20 md:pt-40",
         className
       )}
     >
@@ -70,14 +70,14 @@ export function PageHeader({
           ) : null}
         </h1>
         {description ? (
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
             {description}
           </p>
         ) : null}
 
         {crumbs && crumbs.length > 0 ? (
           <nav aria-label="Breadcrumb" className="mt-7">
-            <ol className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-white/60">
+            <ol className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-white/80">
               <li>
                 <Link href="/" className="transition hover:text-amber-400">
                   Home

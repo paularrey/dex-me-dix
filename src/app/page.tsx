@@ -1,37 +1,65 @@
+import type { Metadata } from "next";
 import { Hero } from "@/components/home/hero";
-import { TrustMarquee } from "@/components/home/marquee";
 import { ServicesBento } from "@/components/home/services-bento";
-import { StatsBand } from "@/components/home/stats";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { TestPackages } from "@/components/home/packages";
 import { WhyChooseUs } from "@/components/home/why-choose-us";
-import { Testimonials } from "@/components/home/testimonials";
 import { FaqSection } from "@/components/home/faq";
 import { FinalCta } from "@/components/home/final-cta";
 import {
   getFeaturedServices,
   getFeaturedPackagesWithTests,
-  getTestimonials,
 } from "@/lib/queries";
+import { site } from "@/lib/site";
+
+const homeTitle = "DexMedix Diagnostics | Medical Laboratory in Makurdi";
+const homeDescription =
+  "Meet John Ugwu Benjamin, Founder and Medical Director of DexMedix Diagnostics. Book laboratory tests and health screening in Makurdi, Benue State, guided by diagnosis before medications.";
+
+export const metadata: Metadata = {
+  title: homeTitle,
+  description: homeDescription,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_NG",
+    url: site.url,
+    siteName: site.name,
+    title: homeTitle,
+    description: homeDescription,
+    images: [
+      {
+        url: "/images/dexmedix-founder-john-ugwu-benjamin.png",
+        width: 768,
+        height: 768,
+        alt: "John Ugwu Benjamin, Founder, CEO and Medical Director of DexMedix Diagnostics",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: homeTitle,
+    description: homeDescription,
+    images: ["/images/dexmedix-founder-john-ugwu-benjamin.png"],
+  },
+};
 
 export default async function HomePage() {
   // Static catalogue data (src/data) — no database access at build or runtime.
-  const [services, packages, testimonials] = await Promise.all([
+  const [services, packages] = await Promise.all([
     getFeaturedServices(),
     getFeaturedPackagesWithTests(),
-    getTestimonials(),
   ]);
 
   return (
     <>
       <Hero />
-      <TrustMarquee />
       <ServicesBento services={services} />
-      <StatsBand />
       <HowItWorks />
       <TestPackages packages={packages} />
       <WhyChooseUs />
-      <Testimonials testimonials={testimonials} />
       <FaqSection />
       <FinalCta />
     </>

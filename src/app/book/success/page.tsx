@@ -35,8 +35,8 @@ const steps = [
     body: "Arrive 10 minutes early at our Jerome Hwande Street lab with a valid ID — or our phlebotomist calls you to agree the home-collection window.",
   },
   {
-    title: "Results within 24 hours",
-    body: "Results are emailed to you once verified — usually within 24 hours.",
+    title: "Receive your results",
+    body: "Results are sent once verified. Turnaround depends on the tests booked; check your confirmation for the expected timing.",
   },
 ];
 

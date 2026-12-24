@@ -37,11 +37,13 @@ export const metadata: Metadata = {
   applicationName: site.name,
   keywords: [
     "medical laboratory",
-    "Makurdi lab",
-    "blood tests",
-    "test packages",
-    "home sample collection",
-    "DexMedix",
+    "medical laboratory Makurdi",
+    "diagnostic laboratory Makurdi",
+    "blood tests Makurdi",
+    "laboratory tests Benue State",
+    "home sample collection Makurdi",
+    "health screening packages Makurdi",
+    "DexMedix Diagnostics",
   ],
   icons: {
     icon: [{ url: "/dexmedix-logo-badge.svg", sizes: "any", type: "image/svg+xml" }],
@@ -56,10 +58,10 @@ export const metadata: Metadata = {
     description: site.description,
     images: [
       {
-        url: "/dexmedix-logo-badge.svg",
-        width: 640,
-        height: 640,
-        alt: `${site.name} logo`,
+        url: "/images/dexmedix-founder-john-ugwu-benjamin.png",
+        width: 768,
+        height: 768,
+        alt: "John Ugwu Benjamin, Founder, CEO and Medical Director of DexMedix Diagnostics",
       },
     ],
   },
@@ -67,7 +69,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${site.name} — ${site.tagline}`,
     description: site.description,
-    images: ["/dexmedix-logo-badge.svg"],
+    images: ["/images/dexmedix-founder-john-ugwu-benjamin.png"],
   },
   robots: {
     index: true,

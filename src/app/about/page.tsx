@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import {
   BadgeCheck,
-  Users,
-  Microscope,
   Award,
   GraduationCap,
   ArrowRight,
+  HeartHandshake,
+  Microscope,
 } from "lucide-react";
 import { Container, Section } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
@@ -14,59 +14,57 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/ui/reveal";
 import { ButtonLink } from "@/components/ui/button";
-import { GlassCard } from "@/components/ui/glass-card";
 import { cn } from "@/lib/utils";
-import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About Us",
+  title: "Founder & Medical Director",
   description:
-    "Learn about DexMedix Diagnostics — our story, mission, vision, values, laboratory team and quality accreditations in Makurdi, Benue State.",
+    "Meet John Ugwu Benjamin, Founder, CEO and Medical Director of DexMedix Diagnostics in Makurdi, Nigeria. Licensed Medical Laboratory Scientist and Clinical Chemical Pathologist.",
 };
 
 const values = [
   {
     title: "Accuracy",
-    body: "Every result passes internal quality controls and, for critical values, a second scientist's verification before release.",
-    Icon: BadgeCheck,
+    body: "Every test is calibrated and every result is verified, because clinical decisions depend on dependable findings.",
+    Icon: Microscope,
   },
   {
     title: "Integrity",
-    body: "Transparent pricing, honest turnaround times and confidential handling of every patient record.",
+    body: "We treat every sample and report with honesty, care and respect for the person behind the result.",
     Icon: Award,
   },
   {
-    title: "Patient-Centered Care",
-    body: "Comfortable collection, plain-language reports and a team that answers the questions you actually have.",
-    Icon: Users,
+    title: "Service",
+    body: "We work to make accurate, ethical diagnostics more accessible to people across Benue State and beyond.",
+    Icon: HeartHandshake,
   },
   {
-    title: "Innovation",
-    body: "Automated analyzers, digital reporting and continuous investment in better methods.",
-    Icon: Microscope,
+    title: "Community",
+    body: "Community health outreaches and free testing for widows and vulnerable groups are part of our commitment to give back.",
+    Icon: HeartHandshake,
   },
 ];
 
-const team = [
-  { name: "Dr. Amaka Obi", role: "Medical Director", initials: "AO" },
-  { name: "Ibrahim Yusuf", role: "Chief Laboratory Scientist", initials: "IY" },
-  { name: "Chidinma Eze", role: "Head of Phlebotomy", initials: "CE" },
-  { name: "Samuel Adeyemi", role: "Quality Assurance Lead", initials: "SA" },
+const expertise = [
+  "Clinical Chemical Pathology",
+  "Organ function, metabolic and biochemical profiling",
+  "Liver and kidney function testing",
+  "Haematology, microbiology, serology and urinalysis",
+  "Hormonal, fertility, thyroid and reproductive testing",
+  "Molecular and genetic diagnostics, including DNA paternity testing and PCR",
+  "Infectious disease testing, including HIV, hepatitis B and C, malaria, typhoid and viral load testing",
+  "Quality management and laboratory best practice",
 ];
 
-const accreditations = [
-  {
-    title: "LABORATORY ACCREDITATION",
-    body: "ISO 15189-aligned quality management (accreditation in progress) — placeholder badge, replace with your certificate.",
-  },
-  {
-    title: "STATE REGISTRATION",
-    body: "Registered with the Benue State Ministry of Health — placeholder, replace with your registration number.",
-  },
-  {
-    title: "STANDARD ORGANISATION",
-    body: "SON / professional body memberships — placeholder badge for your actual certificates.",
-  },
+const qualifications = [
+  "Licensed and certified Medical Laboratory Scientist",
+  "Clinical Chemical Pathology specialist",
+  "Medical Laboratory Science Council of Nigeria (MLSCN), RA/MLS",
+  "Associate Member, Medical Laboratory Science Council of Nigeria (AMLSCN)",
+  "Associate Member, African Society of Laboratory Medicine (ASLM)",
+  "Best Graduating Student, Clinical Chemical Pathology, Ebonyi State University",
+  "Alumnus, Ahmadu Bello University, Zaria",
+  "A decade of clinical diagnostic experience",
 ];
 
 export default function AboutPage() {
@@ -74,9 +72,9 @@ export default function AboutPage() {
     <>
       <PageHeader
         eyebrow="About us"
-        title="A lab built on precision"
-        accent="and people"
-        description="We are a team of scientists, phlebotomists and care coordinators who believe accurate testing should also feel effortless for the patient."
+        title="Diagnosis before"
+        accent="medications"
+        description="DexMedix Diagnostics was founded by John Ugwu Benjamin, a licensed Medical Laboratory Scientist and Clinical Chemical Pathologist, to bring accurate, ethical and affordable diagnostics to Benue State and beyond."
         crumbs={[{ label: "About" }]}
       />
 
@@ -84,63 +82,63 @@ export default function AboutPage() {
       <Section className="bg-white" ariaLabelledBy="story-title">
         <Container>
           <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
-            <Reveal className="relative">
+            <Reveal className="relative mx-auto w-full max-w-md">
               <div
                 aria-hidden="true"
                 className="absolute -left-10 -top-10 h-32 w-32 rounded-full bg-blush-200"
               />
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2rem] bg-cloud-100 shadow-card">
-                {/* TODO: replace with a real DexMedix facility photo */}
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] bg-cloud-100 shadow-card">
                 <Image
-                  src="/images/about-story.jpg"
-                  alt="Inside the DexMedix diagnostics laboratory"
+                  src="/images/dexmedix-founder-john-ugwu-benjamin.png"
+                  alt="John Ugwu Benjamin, Founder, CEO and Medical Director of DexMedix Diagnostics"
                   fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  sizes="(min-width: 1024px) 35vw, 90vw"
                   className="object-cover"
                 />
               </div>
-              <div className="absolute -bottom-10 right-2 aspect-square w-36 overflow-hidden rounded-[1.5rem] border-4 border-white bg-cloud-100 shadow-card sm:w-48">
-                {/* TODO: replace with a real DexMedix team photo */}
-                <Image
-                  src="/images/who-we-are.jpg"
-                  alt="The DexMedix care team at work"
-                  fill
-                  sizes="192px"
-                  className="object-cover"
-                />
-              </div>
-              <Badge tone="amber" className="absolute -left-3 bottom-14 rotate-[-4deg] shadow-card">
-                Since day one
-              </Badge>
-              <GlassCard className="absolute right-4 top-4 max-w-[11rem]">
-                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-navy-500">
-                  Turnaround
-                </p>
-                <p className="mt-1 font-heading text-sm font-extrabold leading-snug text-navy-950">
-                  Same day for most routine tests
-                </p>
-              </GlassCard>
             </Reveal>
 
             <Reveal delay={100}>
               <SectionHeader
                 align="left"
                 id="story-title"
-                eyebrow="Our Story"
-                title="Built by people who've waited for results too"
+                eyebrow="Founder, CEO & Medical Director"
+                title="John Ugwu Benjamin"
+                accent="B.MLS, MLT, M.Sc, AMLSCN, ASLM"
               />
               <p className="mt-5 text-base leading-relaxed text-navy-500">
-                DexMedix Diagnostics started with a simple frustration: waiting
-                days for a routine test, then struggling to understand the
-                report. We built the laboratory we wanted for our own families —
-                modern equipment, disciplined processes and staff who explain
-                things.
+                John is a licensed Medical Laboratory Scientist and Clinical
+                Chemical Pathologist with a decade of hands-on experience in
+                diagnostic medicine. He founded DexMedix Diagnostics in Makurdi
+                with a clear conviction: diagnosis should come before
+                medications. A right diagnosis helps clinicians choose care
+                based on evidence; a wrong one can lead to inappropriate
+                treatment and wasted resources.
               </p>
-              <p className="mt-4 text-sm leading-relaxed text-navy-500">
-                Today we serve individuals, families, HMOs and referring
-                physicians across Benue, with the same founding promise:{" "}
-                <strong className="text-navy-800">{site.tagline}</strong>
+              <p className="mt-4 text-base leading-relaxed text-navy-500">
+                He studied at Ahmadu Bello University (ABU), Zaria, and
+                Ebonyi State University (EBSU), where he graduated as the
+                department&apos;s Best Graduating Student in Clinical Chemical
+                Pathology. He currently serves in the Department of Clinical
+                Chemical Pathology at Federal Medical Centre (FMC), Makurdi,
+                handling biochemical investigations that support clinical
+                decisions.
               </p>
+              <p className="mt-4 text-base leading-relaxed text-navy-500">
+                That experience informs his vision for DexMedix: a diagnostic
+                centre doctors can trust and patients can rely on, where every
+                sample is treated as a person waiting for answers and every
+                result is handled with care and integrity.
+              </p>
+              <blockquote className="mt-6 border-l-4 border-crimson-600 pl-5 font-heading text-lg font-semibold leading-relaxed text-navy-800">
+                “At DEXMEDIX, we don&apos;t just run tests. We provide answers
+                that guide treatment, restore hope, and save lives. We take
+                your trust seriously and will always give you the truth in your
+                result, with accuracy and with care.”
+                <cite className="mt-3 block font-sans text-sm font-bold not-italic text-crimson-700">
+                  John Ugwu Benjamin, CEO/MD
+                </cite>
+              </blockquote>
               <ButtonLink href="/book" className="mt-8">
                 Book a Test
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -156,17 +154,17 @@ export default function AboutPage() {
           <SectionHeader
             id="mv-title"
             eyebrow="Mission & Vision"
-            title="What we're here to do"
-            accent="do"
+            title="Accurate diagnostics for"
+            accent="better decisions"
           />
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             <Reveal className="h-full">
               <div className="flex h-full flex-col rounded-[2rem] bg-white p-8 shadow-card sm:p-10">
                 <Badge tone="crimson">Our Mission</Badge>
                 <p className="mt-6 text-lg leading-relaxed text-navy-600">
-                  To deliver accurate, timely and affordable diagnostics that
-                  help people and their doctors make confident health decisions —
-                  without unnecessary delays or hidden costs.
+                  To bring accurate, affordable and ethical diagnostics to
+                  people across Benue State and beyond, helping clinicians make
+                  informed decisions before treatment begins.
                 </p>
               </div>
             </Reveal>
@@ -174,9 +172,9 @@ export default function AboutPage() {
               <div className="grain flex h-full flex-col rounded-[2rem] bg-navy-950 p-8 text-white shadow-card sm:p-10">
                 <Badge tone="amber">Our Vision</Badge>
                 <p className="mt-6 text-lg leading-relaxed text-white/80">
-                  To be West Africa&apos;s most trusted diagnostic partner —
-                  where quality testing is never far from the people who need
-                  it, whether in the lab or at home.
+                  To build a diagnostic centre that doctors can trust and
+                  patients can rely on, where each result is handled with
+                  precision, integrity and respect for the person behind it.
                 </p>
               </div>
             </Reveal>
@@ -190,8 +188,8 @@ export default function AboutPage() {
           <SectionHeader
             id="values-title"
             eyebrow="Our Values"
-            title="Accuracy · Integrity · Patient-Centered Care · Innovation"
-            description="Four principles that decide how we hire, how we test and how we report."
+            title="Quality · Accuracy · Care"
+            description="The standards John Ugwu Benjamin brings to DexMedix Diagnostics."
           />
           <Reveal delay={60}>
             <ul className="mt-10 flex flex-wrap justify-center gap-3">
@@ -226,78 +224,47 @@ export default function AboutPage() {
         </Container>
       </Section>
 
-      {/* Team */}
-      <Section className="bg-white" ariaLabelledBy="team-title">
+      {/* Expertise and professional qualifications */}
+      <Section className="bg-white" ariaLabelledBy="expertise-title">
         <Container>
           <SectionHeader
-            id="team-title"
-            eyebrow="Our Team"
-            title="The people behind your results"
-            accent="results"
-            description="Placeholder profiles — replace names, roles and photos with your real team."
+            id="expertise-title"
+            eyebrow="Clinical expertise"
+            title="Specialist knowledge,"
+            accent="carefully applied"
+            description="John's clinical practice spans chemical pathology and a broad range of diagnostic disciplines."
           />
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {team.map((member, i) => (
-              <Reveal key={member.name} delay={i * 70} className="h-full">
-                <article className="h-full overflow-hidden rounded-[1.75rem] bg-white shadow-card transition hover:-translate-y-1 hover:shadow-card-hover">
-                  <div className="relative aspect-[4/5] bg-cloud-100">
-                    {/* TODO: replace with real staff photos (/images/team-1.jpg …) */}
-                    <Image
-                      src="/images/team-placeholder.jpg"
-                      alt={`${member.name}, ${member.role} (placeholder photo)`}
-                      fill
-                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover"
-                    />
-                    <span className="absolute bottom-3 left-3 flex h-11 w-11 items-center justify-center rounded-full bg-crimson-700 text-sm font-bold text-white shadow-crimson">
-                      {member.initials}
-                    </span>
-                  </div>
-                  <div className="p-5">
-                    <h3 className="font-heading text-base font-extrabold text-navy-950">
-                      {member.name}
-                    </h3>
-                    <p className="mt-0.5 text-sm font-semibold text-crimson-700">
-                      {member.role}
-                    </p>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      {/* Accreditations */}
-      <Section className="bg-cloud-100" ariaLabelledBy="accred-title">
-        <Container>
-          <SectionHeader
-            id="accred-title"
-            eyebrow="Accreditations"
-            title="Quality you can verify"
-            accent="verify"
-            description="Placeholder badges — swap in your scanned certificates and registration numbers."
-          />
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {accreditations.map((item, i) => (
-              <Reveal key={item.title} delay={i * 70} className="h-full">
-                <div className="flex h-full flex-col items-center rounded-2xl border-2 border-dashed border-navy-200 bg-white p-8 text-center">
-                  {/* TODO: replace with the real accreditation badge image */}
-                  <div className="flex h-24 w-full max-w-[14rem] items-center justify-center rounded-xl bg-cloud-100 text-xs font-bold uppercase tracking-[0.16em] text-navy-400">
-                    Accreditation logo
-                  </div>
-                  <span className="mt-6 flex h-10 w-10 items-center justify-center rounded-full bg-navy-950 text-amber-500">
-                    <GraduationCap className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-3 text-sm font-extrabold uppercase tracking-wider text-navy-950">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-navy-500">
-                    {item.body}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
+          <div className="mt-10 grid gap-10 lg:grid-cols-2">
+            <Reveal>
+              <h3 className="font-heading text-xl font-extrabold text-navy-950">
+                Areas of expertise
+              </h3>
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                {expertise.map((item) => (
+                  <li key={item} className="flex items-start gap-3 rounded-2xl bg-cloud-100 p-4 text-sm leading-relaxed text-navy-700">
+                    <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-crimson-700" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+            <Reveal delay={90}>
+              <h3 className="font-heading text-xl font-extrabold text-navy-950">
+                Education & professional qualifications
+              </h3>
+              <ul className="mt-5 space-y-3">
+                {qualifications.map((item) => (
+                  <li key={item} className="flex items-start gap-3 border-b border-cloud-200 pb-3 text-sm leading-relaxed text-navy-600">
+                    <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-crimson-700" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+                <li className="flex items-start gap-3 border-b border-cloud-200 pb-3 text-sm leading-relaxed text-navy-600">
+                  <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-crimson-700" aria-hidden="true" />
+                  Currently serving at Federal Medical Centre, Makurdi
+                </li>
+              </ul>
+            </Reveal>
           </div>
         </Container>
       </Section>
@@ -312,7 +279,7 @@ export default function AboutPage() {
             <h2 className="mx-auto mt-5 max-w-2xl font-heading text-3xl font-extrabold leading-[1.12] tracking-tight sm:text-4xl md:text-5xl">
               Ready when you are
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/70">
+            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/90">
               Book a test in under two minutes, visit the lab — or let our
               phlebotomist come to you.
             </p>

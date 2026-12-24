@@ -39,7 +39,7 @@ export function FaqSection() {
                 <MessageSquare className="h-5 w-5" aria-hidden="true" />
               </span>
               <p className="mt-4 font-heading text-lg font-extrabold">Still have a question?</p>
-              <p className="mt-1.5 text-sm leading-relaxed text-white/70">
+              <p className="mt-1.5 text-sm leading-relaxed text-white/90">
                 Our team replies during opening hours — usually within a few hours.
               </p>
               <div className="mt-5 flex flex-col gap-2.5">

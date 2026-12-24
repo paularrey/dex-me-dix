@@ -3,37 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Timer, Home, BadgeCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Badge } from "@/components/ui/badge";
 import { ECGLine } from "@/components/ui/ecg-line";
-import { GlassCard, RotatingBadge } from "@/components/ui/glass-card";
-
-const glassStats = [
-  { label: "Results in 24h", Icon: Timer },
-  { label: "Home collection", Icon: Home },
-  { label: "Certified lab", Icon: BadgeCheck },
-];
-
-/* TODO: replace avatars with real patient photos (or keep initials). */
-const avatars = [
-  { initials: "AO", bg: "bg-crimson-600" },
-  { initials: "TB", bg: "bg-navy-800" },
-  { initials: "SA", bg: "bg-amber-500 text-navy-950" },
-  { initials: "KM", bg: "bg-crimson-800" },
-];
-
-function Stars({ className }: { className?: string }) {
-  return (
-    <span className={`inline-flex gap-0.5 ${className ?? ""}`} aria-label="4.9 out of 5 stars">
-      {Array.from({ length: 5 }).map((_, i) => (
-        <svg key={i} viewBox="0 0 24 24" className="h-4 w-4 fill-amber-500" aria-hidden="true">
-          <path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-        </svg>
-      ))}
-    </span>
-  );
-}
 
 export function Hero() {
   const reduce = useReducedMotion();
@@ -66,7 +39,7 @@ export function Hero() {
             <motion.div variants={reduce ? undefined : item}>
               <Badge tone="crimson">
                 <span className="h-1.5 w-1.5 rounded-full bg-crimson-700" />
-                Trusted lab in Makurdi
+                Founded by John Ugwu Benjamin
               </Badge>
             </motion.div>
 
@@ -88,9 +61,10 @@ export function Hero() {
               variants={reduce ? undefined : item}
               className="mt-5 max-w-xl text-lg leading-relaxed text-navy-500"
             >
-              From routine blood work to advanced molecular diagnostics, DexMedix
-              delivers dependable results with 24-hour turnaround — at our
-              Makurdi lab or at your home.
+              Led by a licensed Medical Laboratory Scientist and Clinical
+              Chemical Pathologist, DexMedix provides diagnostic testing in
+              Makurdi, with home sample collection available. Our guiding
+              principle is simple: diagnosis before medications.
             </motion.p>
 
             <motion.div variants={reduce ? undefined : item} className="mt-8 flex flex-wrap items-center gap-3">
@@ -109,26 +83,6 @@ export function Hero() {
               </Link>
             </motion.div>
 
-            {/* Social proof */}
-            <motion.div variants={reduce ? undefined : item} className="mt-10 flex flex-wrap items-center gap-4">
-              <div className="flex -space-x-3">
-                {avatars.map(({ initials, bg }) => (
-                  <span
-                    key={initials}
-                    className={`flex h-10 w-10 items-center justify-center rounded-full border-2 border-white text-xs font-bold text-white ring-1 ring-navy-100 ${bg}`}
-                    aria-hidden="true"
-                  >
-                    {initials}
-                  </span>
-                ))}
-              </div>
-              <div>
-                <Stars />
-                <p className="mt-0.5 text-sm font-semibold text-navy-600">
-                  <span className="font-extrabold text-navy-950">4.9</span> from 2,000+ patients
-                </p>
-              </div>
-            </motion.div>
           </div>
 
           {/* ------------------------------ Image ----------------------------- */}
@@ -137,39 +91,15 @@ export function Hero() {
             className="relative mx-auto w-full max-w-md lg:max-w-none"
           >
             <div className="relative aspect-[4/5] w-full overflow-hidden blob-mask bg-navy-100 shadow-[0_40px_90px_-30px_rgba(181,18,43,0.35)]">
-              {/* TODO: replace with a real photo of a DexMedix lab scientist */}
               <Image
-                src="/images/hero-lab-scientist.jpg"
-                alt="DexMedix laboratory scientist examining a sample under the microscope"
+                src="/images/dexmedix-founder-john-ugwu-benjamin.png"
+                alt="John Ugwu Benjamin, Founder, CEO and Medical Director of DexMedix Diagnostics"
                 fill
                 priority
                 sizes="(min-width: 1024px) 44vw, (min-width: 640px) 70vw, 90vw"
                 className="object-cover"
               />
-              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy-950/55 via-transparent to-transparent" />
             </div>
-
-            {/* Floating glass stat cards */}
-            <div className="absolute inset-0">
-              {glassStats.map(({ label, Icon }, i) => (
-                <GlassCard
-                  key={label}
-                  className={`absolute animate-float ${
-                    i === 0 ? "left-0 top-8" : i === 1 ? "right-0 top-1/3" : "bottom-10 left-4"
-                }`}
-              >
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-crimson-100 text-crimson-700">
-                      <Icon className="h-4.5 w-4.5" aria-hidden="true" />
-                    </span>
-                    <span className="whitespace-nowrap text-sm font-bold text-navy-950">{label}</span>
-                  </div>
-                </GlassCard>
-              ))}
-            </div>
-
-            {/* Rotating text badge */}
-            <RotatingBadge className="absolute -right-2 -top-4 hidden md:flex" />
           </motion.div>
         </motion.div>
       </Container>

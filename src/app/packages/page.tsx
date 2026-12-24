@@ -6,7 +6,7 @@ import { PackagesClient } from "./packages-client";
 export const metadata: Metadata = {
   title: "Test Packages",
   description:
-    "Bundled health screening packages from DexMedix — Basic Health Check, Executive Check, Women's Health and Men's Health with full test lists and naira pricing.",
+    "Compare DexMedix health screening packages in Makurdi, including Basic, Executive, Women's Health and Men's Health checks. Clear test lists support informed conversations about diagnosis and care.",
 };
 
 export default async function PackagesPage() {
@@ -25,7 +25,7 @@ export default async function PackagesPage() {
         eyebrow="Bundles"
         title="Test packages,"
         accent="better value"
-        description="Curated screening bundles — one visit, one clear report. No hidden charges and no online payment: book in two minutes and settle at the lab."
+        description="Compare the tests included in each health screening package. Testing provides information to support clinical decisions—our guiding principle is diagnosis before medications."
         crumbs={[{ label: "Packages" }]}
       />
 

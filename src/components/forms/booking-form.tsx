@@ -19,7 +19,7 @@ import { bookableDates, slotsForDate, formatDateLong } from "@/lib/hours";
 import { cn } from "@/lib/utils";
 
 const inputClass =
-  "w-full rounded-xl border border-navy-200 bg-white px-4 py-3 text-sm text-navy-800 placeholder:text-navy-300 transition focus:border-crimson-500 focus:outline-none focus:ring-2 focus:ring-crimson-500/20";
+  "w-full rounded-xl border border-navy-200 bg-white px-4 py-3 text-sm text-navy-800 placeholder:text-navy-400 transition focus:border-crimson-500 focus:outline-none focus:ring-2 focus:ring-crimson-500/20";
 const labelClass = "mb-1.5 block text-xs font-bold uppercase tracking-wider text-navy-500";
 const legendClass = "mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-navy-500";
 

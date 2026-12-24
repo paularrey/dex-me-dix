@@ -137,7 +137,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                     <h2 className="mt-2 font-heading text-2xl font-extrabold tracking-tight">
                       Book {service.name}
                     </h2>
-                    <p className="mt-3 text-sm leading-relaxed text-white/70">
+                    <p className="mt-3 text-sm leading-relaxed text-white/90">
                       Choose walk-in at our Makurdi lab or home sample
                       collection across Makurdi. You&apos;ll get a reference
                       number and confirmation email immediately.
@@ -168,7 +168,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                           <li key={other.slug}>
                             <Link
                               href={`/services/${other.slug}`}
-                              className="flex min-h-[44px] items-center justify-between gap-2 rounded-xl px-3 -mx-3 text-sm font-semibold text-white/70 transition hover:bg-white/5 hover:text-white"
+                              className="flex min-h-[44px] items-center justify-between gap-2 rounded-xl px-3 -mx-3 text-sm font-semibold text-white/85 transition hover:bg-white/10 hover:text-white"
                             >
                               {other.name}
                               <ArrowRight

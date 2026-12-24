@@ -6,7 +6,7 @@ import { ServicesClient } from "./services-client";
 export const metadata: Metadata = {
   title: "Laboratory Services",
   description:
-    "Full list of DexMedix laboratory services — blood, urine, genetic, microbiology, hormone and specialized testing with example tests and turnaround times.",
+    "Explore blood, urine, microbiology, hormonal, molecular and specialist diagnostic testing at DexMedix in Makurdi, led by Medical Laboratory Scientist and Clinical Chemical Pathologist John Ugwu Benjamin.",
 };
 
 export default async function ServicesPage() {
@@ -18,7 +18,7 @@ export default async function ServicesPage() {
         eyebrow="Our tests"
         title="Every test,"
         accent="one place"
-        description="Six specialist departments covering routine screening through to advanced molecular diagnostics — search any test and see its typical turnaround before you book."
+        description="Browse diagnostic testing across six departments, from routine blood and urine tests to hormonal, microbiology and specialist investigations. Guided by our principle: diagnosis before medications."
         crumbs={[{ label: "Services" }]}
       />
 

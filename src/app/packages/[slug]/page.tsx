@@ -40,11 +40,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const features = [
-  { icon: Clock, title: "Fast results", copy: "Most panels ready within 24 hours" },
+  { icon: Clock, title: "Test-specific timing", copy: "Check typical turnaround for each included test" },
   {
     icon: ShieldCheck,
     title: "Quality checked",
-    copy: "Dual verification before release",
+    copy: "Results handled with accuracy and care",
   },
   {
     icon: CalendarCheck,
@@ -82,6 +82,11 @@ export default async function PackageDetailPage({ params }: Props) {
               <Reveal>
                 <p className="text-base leading-relaxed text-navy-600 sm:text-lg">
                   {pkg.description}
+                </p>
+                <p className="mt-4 border-l-4 border-crimson-600 pl-4 text-sm leading-relaxed text-navy-500">
+                  At DexMedix, our principle is diagnosis before medications.
+                  Screening results provide information to support a discussion
+                  with your healthcare professional.
                 </p>
 
                 <div className="mt-10">
@@ -213,7 +218,7 @@ export default async function PackageDetailPage({ params }: Props) {
       <Section className="bg-blush-100">
         <Container>
           <Reveal>
-            <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-navy-950 to-crimson-900 px-7 py-12 text-center text-white shadow-card sm:px-14 sm:py-16">
+            <div className="dark-surface relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-navy-950 to-crimson-900 px-7 py-12 text-center text-white shadow-card sm:px-14 sm:py-16">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-crimson-500/30 blur-3xl"
@@ -230,7 +235,7 @@ export default async function PackageDetailPage({ params }: Props) {
                   One visit. All tests.{" "}
                   <span className="accent-word">Clear answers.</span>
                 </h2>
-                <p className="mt-4 text-sm leading-relaxed text-white/75 sm:text-base">
+                <p className="mt-4 text-sm leading-relaxed text-white/90 sm:text-base">
                   Choose walk-in at our Makurdi lab or home sample
                   collection across Makurdi for {pkg.name}. You&apos;ll get a
                   booking reference and confirmation email immediately.

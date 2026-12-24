@@ -46,14 +46,15 @@ export function FinalCta() {
               </p>
               <h2
                 id="cta-title"
-                className="mt-5 font-heading text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl md:text-6xl"
+                className="mt-5 font-heading text-3xl font-extrabold leading-[1.1] tracking-tight !text-white sm:text-5xl md:text-6xl"
               >
                 Your health can&apos;t wait.{" "}
-                <span className="accent-word text-amber-400">Book</span> in 2 minutes.
+                Book in 2 minutes.
               </h2>
-              <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/75">
+              <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/90">
                 Walk in to our Makurdi lab or let our phlebotomist come to
-                you — either way, results within 24 hours.
+                you. Turnaround depends on the tests selected; check the
+                service listing for typical timing.
               </p>
 
               <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
@@ -67,7 +68,7 @@ export function FinalCta() {
                 </Link>
                 <Link
                   href="/services"
-                  className="inline-flex min-h-[56px] items-center rounded-full border-2 border-white/25 px-9 text-base font-bold text-white transition hover:border-white/60 hover:bg-white/5"
+                  className="inline-flex min-h-[56px] items-center rounded-full border-2 border-white/70 px-9 text-base font-bold text-white transition hover:border-white hover:bg-white/10"
                 >
                   Browse services
                 </Link>

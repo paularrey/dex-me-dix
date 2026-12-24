@@ -2,7 +2,7 @@ export const site = {
   name: process.env.NEXT_PUBLIC_SITE_NAME || "DexMedix",
   tagline: "Accurate Results. Healthier Tomorrow.",
   description:
-    "DexMedix is a modern medical laboratory in Makurdi, Benue State offering accurate testing, fast turnaround times and convenient booking — in-lab or home sample collection.",
+    "DexMedix Diagnostics in Makurdi is led by John Ugwu Benjamin, a licensed Medical Laboratory Scientist and Clinical Chemical Pathologist. Our guiding principle is diagnosis before medications.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   logo: "/logo.jpeg",
   address: "Jerome Hwande Street, Beside Hallydays Hotel, Ankpa quarter, Makurdi, Benue state, Nigeria",

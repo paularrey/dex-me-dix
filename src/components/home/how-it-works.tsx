@@ -19,7 +19,7 @@ const steps = [
   {
     num: "03",
     title: "Get your results",
-    body: "We collect your sample, run it on validated platforms and deliver most results within 24 hours.",
+    body: "We collect your sample and process your tests. Turnaround depends on the tests selected; check each listing for typical timing.",
     Icon: TestTubeDiagonal,
   },
 ];

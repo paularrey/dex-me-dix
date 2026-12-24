@@ -57,7 +57,6 @@
 
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-fade-in: fade-in 0.6s ease both;
-  --animate-marquee: marquee 32s linear infinite;
   --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
   --animate-draw-ecg: draw-ecg 2.4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
   --animate-float: float 6s ease-in-out infinite;
@@ -70,10 +69,6 @@
   @keyframes fade-in {
     from { opacity: 0; }
     to { opacity: 1; }
-  }
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
   }
   @keyframes pulse-soft {
     0%, 100% { opacity: 0.55; transform: scale(1); }
@@ -109,7 +104,6 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   letter-spacing: -0.025em;
-  color: var(--color-navy-950);
 }
 
 ::selection {
@@ -129,6 +123,10 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 500;
   letter-spacing: -0.01em;
   color: var(--color-crimson-700);
+}
+
+.dark-surface .accent-word {
+  color: var(--color-amber-400);
 }
 
 .squiggle {
@@ -184,32 +182,16 @@ h1, h2, h3, h4, h5, h6 {
   transform: none;
 }
 
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: var(--animate-marquee);
-}
-
 .ecg-path {
   stroke-dasharray: var(--ecg-length, 1000);
   stroke-dashoffset: var(--ecg-length, 1000);
   animation: var(--animate-draw-ecg);
 }
 
-@keyframes rotate-badge {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-.rotate-badge {
-  animation: rotate-badge 18s linear infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
-  .marquee-track,
-  .rotate-badge,
   .animate-float,
   .animate-pulse-soft,
   .animate-flatline,
@@ -235,7 +217,7 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--color-navy-950);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
-.input-base::placeholder { color: var(--color-navy-300); }
+.input-base::placeholder { color: var(--color-navy-400); }
 .input-base:focus {
   outline: none;
   border-color: var(--color-crimson-500);

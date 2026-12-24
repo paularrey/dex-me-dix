@@ -7,13 +7,13 @@ import { Badge } from "@/components/ui/badge";
 const features = [
   {
     title: "Accurate & reliable",
-    body: "Dual verification on every critical result and strict internal quality controls.",
+    body: "Every test is calibrated and every result is verified, with accuracy at the centre of our work.",
     Icon: BadgeCheck,
     tint: "bg-crimson-100 text-crimson-700",
   },
   {
-    title: "Fast turnaround",
-    body: "Most routine results are ready the same day; urgent panels jump the queue.",
+    title: "Clear turnaround",
+    body: "Typical turnaround times are listed by test, so you can check what to expect before booking.",
     Icon: Timer,
     tint: "bg-navy-100 text-navy-800",
   },
@@ -43,7 +43,7 @@ export function WhyChooseUs() {
               {/* TODO: replace with a real photo of the DexMedix lab/team */}
               <Image
                 src="/images/about-story.jpg"
-                alt="DexMedix scientists reviewing test results together in the laboratory"
+                alt="DexMedix diagnostic laboratory"
                 fill
                 sizes="(min-width: 1024px) 46vw, 100vw"
                 className="object-cover"
@@ -59,11 +59,11 @@ export function WhyChooseUs() {
                 <HeartPulseIcon />
               </span>
               <p className="mt-4 font-heading text-base font-extrabold leading-snug">
-                Trusted by individuals, families and healthcare providers
+                Founded by John Ugwu Benjamin
               </p>
               <div className="mt-3 flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true" />
-                <p className="text-xs font-semibold text-white/70">Serving Benue since 2018</p>
+                <p className="text-xs font-semibold text-white/90">Licensed Medical Laboratory Scientist & Clinical Chemical Pathologist</p>
               </div>
             </div>
           </Reveal>

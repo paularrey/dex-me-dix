@@ -52,7 +52,7 @@ export function ServicesBento({ services }: { services: Service[] }) {
           <Reveal className="md:col-span-2 md:row-span-2">
             <Link
               href={`/services/${featured.slug}`}
-              className="group relative flex h-full min-h-[24rem] flex-col justify-between overflow-hidden rounded-[2rem] bg-gradient-to-br from-navy-950 via-navy-900 to-crimson-900 p-8 text-white shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-card-hover md:p-10"
+              className="dark-surface group relative flex h-full min-h-[24rem] flex-col justify-between overflow-hidden rounded-[2rem] bg-gradient-to-br from-navy-950 via-navy-900 to-crimson-900 p-8 text-white shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-card-hover md:p-10"
             >
               {/* Mini ECG illustration */}
               <svg viewBox="0 0 400 80" className="pointer-events-none absolute inset-x-0 bottom-16 h-20 w-full opacity-30" fill="none" aria-hidden="true">
@@ -72,7 +72,7 @@ export function ServicesBento({ services }: { services: Service[] }) {
                 <h3 className="mt-6 font-heading text-3xl font-extrabold tracking-tight md:text-4xl">
                   {featured.name}
                 </h3>
-                <p className="mt-3 max-w-md text-sm leading-relaxed text-white/75 md:text-base">
+                <p className="mt-3 max-w-md text-sm leading-relaxed text-white/90 md:text-base">
                   {featured.description}
                 </p>
               </div>

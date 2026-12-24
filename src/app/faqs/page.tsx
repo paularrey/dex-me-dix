@@ -50,7 +50,7 @@ export default function FaqsPage() {
                 <p className="mt-4 font-heading text-lg font-extrabold">
                   Still have a question?
                 </p>
-                <p className="mt-1.5 text-sm leading-relaxed text-white/70">
+                <p className="mt-1.5 text-sm leading-relaxed text-white/90">
                   Message us or call the lab directly — we&apos;re happy to help
                   you choose the right test.
                 </p>
