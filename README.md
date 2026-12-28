@@ -154,8 +154,10 @@ Visit `/admin` and sign in with `ADMIN_PASSWORD`.
 
 ### The logo
 
-`public/logo.jpeg` is the original asset, used via `next/image` in the navbar,
-footer, favicon, and Open Graph tags. It is never redrawn or replaced.
+`public/dexmedix-logo.png` is the current logo, used in the navbar, footer,
+favicon, and service/package social preview images. The original
+`public/logo.jpeg` asset is kept in the repository but is no longer used as
+the site logo.
 
 ---
 

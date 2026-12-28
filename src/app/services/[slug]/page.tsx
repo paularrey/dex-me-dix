@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: `${service.name} | ${site.name}`,
       description: service.description.slice(0, 160),
-      images: ["/logo.jpeg"],
+      images: [site.logo],
     },
   };
 }

@@ -46,8 +46,8 @@ export const metadata: Metadata = {
     "DexMedix Diagnostics",
   ],
   icons: {
-    icon: [{ url: "/dexmedix-logo-badge.svg", sizes: "any", type: "image/svg+xml" }],
-    apple: "/logo.jpeg",
+    icon: [{ url: site.logo, type: "image/png" }],
+    apple: site.logo,
   },
   openGraph: {
     type: "website",

@@ -50,7 +50,7 @@ export function Footer() {
           <div className="flex items-center gap-4">
             <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white p-2 shadow-card">
               <Image
-                src="/dexmedix-logo-badge.svg"
+                src={site.logo}
                 alt={`${site.name} logo`}
                 width={48}
                 height={48}

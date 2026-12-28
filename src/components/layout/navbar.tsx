@@ -57,7 +57,7 @@ export function Navbar() {
             aria-label={`${site.name} home`}
           >
             <Image
-              src="/dexmedix-logo-badge.svg"
+              src={site.logo}
               alt=""
               width={scrolled ? 34 : 40}
               height={scrolled ? 34 : 40}

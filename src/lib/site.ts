@@ -6,7 +6,7 @@ export const site = {
   description:
     "DexMedix Diagnostics is a medical laboratory in Makurdi, Benue State, offering dependable laboratory testing and health screening.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-  logo: "/logo.jpeg",
+  logo: "/dexmedix-logo.png",
   founderLinkedIn,
   address: "Jerome Hwande Street, Beside Hallydays Hotel, Ankpa quarter, Makurdi, Benue state, Nigeria",
   phone: "07031625384",
