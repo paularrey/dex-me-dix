@@ -19,6 +19,19 @@ const homeDescription =
 export const metadata: Metadata = {
   title: homeTitle,
   description: homeDescription,
+  keywords: [
+    "medical laboratory Makurdi",
+    "diagnostic laboratory Makurdi",
+    "medical laboratory Benue State",
+    "laboratory tests Makurdi",
+    "blood test Makurdi",
+    "home sample collection Makurdi",
+    "health screening Makurdi",
+    "laboratory services Benue",
+    "DexMedix Diagnostics",
+  ],
+  authors: [{ name: "John Ugwu Benjamin", url: site.founderLinkedIn }],
+  creator: "John Ugwu Benjamin",
   alternates: {
     canonical: "/",
   },
@@ -55,6 +68,35 @@ export default async function HomePage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "MedicalBusiness",
+            "@id": `${site.url}/#organization`,
+            name: `${site.name} Diagnostics`,
+            url: site.url,
+            description: site.description,
+            image: `${site.url}/images/dexmedix-founder-john-ugwu-benjamin.png`,
+            telephone: site.phoneHref,
+            email: site.email,
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: site.address,
+              addressLocality: "Makurdi",
+              addressRegion: "Benue State",
+              addressCountry: "NG",
+            },
+            founder: {
+              "@type": "Person",
+              name: "John Ugwu Benjamin",
+              jobTitle: "Founder and Medical Director",
+              sameAs: [site.founderLinkedIn],
+            },
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <Hero />
       <ServicesBento services={services} />
       <HowItWorks />

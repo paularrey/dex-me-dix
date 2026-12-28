@@ -1,10 +1,10 @@
 import { site } from "@/lib/site";
-import { isSmtpConfigured, getFromAddress, getTransporter } from "@/lib/email/mailer";
+import { isResendConfigured, getFromAddress } from "@/lib/email/mailer";
 import { baseTemplate, type FieldRow } from "@/lib/email/templates";
 
 /** Hard fallback so a submission is always routed somewhere, even if .env is missing. */
 export function getNotifyEmail(): string {
-  return process.env.NOTIFY_EMAIL || "paulmichaelomega@gmail.com";
+  return process.env.NOTIFY_EMAIL || "dexmedix@gmail.com";
 }
 
 export type SendResult = { ok: boolean; skipped?: boolean; error?: string };
@@ -19,22 +19,36 @@ async function deliver(options: {
   html: string;
   replyTo?: string;
 }): Promise<SendResult> {
-  if (!isSmtpConfigured()) {
+  if (!isResendConfigured()) {
+    const missing = [
+      !process.env.RESEND_API_KEY && "RESEND_API_KEY",
+      !getFromAddress() && "EMAIL_FROM",
+    ].filter(Boolean);
     console.warn(
-      `[email] SMTP not configured (SMTP_USER/SMTP_PASS missing) — message to ${Array.isArray(options.to) ? options.to.length : options.to} recipient(s) was NOT sent: "${options.subject}"`
+      `[email] Resend not configured (${missing.join(", ")}) — message was NOT sent: "${options.subject}"`
     );
-    return { ok: false, skipped: true, error: "SMTP not configured" };
+    return { ok: false, skipped: true, error: "Resend not configured" };
   }
 
   try {
-    await getTransporter().sendMail({
-      from: getFromAddress(),
-      to: options.to,
-      subject: options.subject,
-      html: options.html,
-      replyTo: options.replyTo || undefined,
-      text: options.html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 4000),
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: getFromAddress(),
+        to: options.to,
+        subject: options.subject,
+        html: options.html,
+        text: options.html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 4000),
+        ...(options.replyTo ? { reply_to: options.replyTo } : {}),
+      }),
     });
+    if (!response.ok) {
+      throw new Error(`Resend request failed with status ${response.status}`);
+    }
     return { ok: true };
   } catch (error) {
     // Log the reason only — never the personal payload.
@@ -112,7 +126,7 @@ export async function sendBookingNotification(b: BookingMailInput): Promise<Send
   const submittedAt = timestamp();
   return deliver({
     to: getNotifyEmail(),
-    replyTo: `"${b.fullName}" <${b.email}>`,
+    replyTo: b.email,
     subject: `[Booking ${b.reference}] ${b.fullName} — ${b.testTypeLabel}`,
     html: baseTemplate({
       eyebrow: "New booking submission",
@@ -153,7 +167,7 @@ export async function sendContactNotification(c: ContactMailInput): Promise<Send
   const submittedAt = timestamp();
   return deliver({
     to: getNotifyEmail(),
-    replyTo: `"${c.name}" <${c.email}>`,
+    replyTo: c.email,
     subject: `[Contact] ${c.subject} — ${c.name}`,
     html: baseTemplate({
       eyebrow: "New contact message",

@@ -4,13 +4,13 @@
 **Accurate Results. Healthier Tomorrow.**
 
 An information + test-booking website for the DexMedix medical laboratory.
-Built with Next.js (App Router) + TypeScript + Tailwind CSS v4, Prisma/SQLite,
-Zod + react-hook-form, and Nodemailer.
+Built with Next.js (App Router) + TypeScript + Tailwind CSS v4, Zod +
+react-hook-form, and Resend for transactional email.
 
 > **Scope:** This is an info/booking site only. There is **no e-commerce** — no
 > cart, no checkout, no payments, no file uploads. Every form (booking,
 > contact, admin login) is wired end-to-end and emails
-> `paulmichaelomega@gmail.com`.
+> `dexmedix@gmail.com`.
 
 ---
 
@@ -23,7 +23,7 @@ Zod + react-hook-form, and Nodemailer.
 | Styling | Tailwind CSS v4 with custom theme tokens (`globals.css` → `@theme`) |
 | Database | Prisma 6.19.3 + SQLite (`prisma/dev.db`) |
 | Forms | react-hook-form + Zod v4 + a small custom resolver (`src/lib/zod-resolver.ts`) |
-| Email | Nodemailer (SMTP) with graceful no-SMTP fallback |
+| Email | Resend API with graceful missing-configuration fallback |
 | Icons | lucide-react (brand icons in the footer are inline SVG — lucide has no brand set) |
 | Fonts | Plus Jakarta Sans via `next/font` (variable `--font-jakarta`) |
 
@@ -60,15 +60,12 @@ Copy `.env.example` → `.env` and fill it in:
 ```env
 DATABASE_URL="file:./dev.db"
 
-# SMTP (Gmail: use an App Password, not your normal password)
-SMTP_HOST="smtp.gmail.com"
-SMTP_PORT="587"
-SMTP_USER="your-gmail@gmail.com"
-SMTP_PASS="your-16-char-app-password"
-EMAIL_FROM="DexMedix <your-gmail@gmail.com>"
+# Resend (verify the sender domain in Resend before sending)
+RESEND_API_KEY="re_..."
+EMAIL_FROM="DexMedix <notifications@your-verified-domain.com>"
 
-# Where every form submission is delivered (hard fallback in code too)
-NOTIFY_EMAIL="paulmichaelomega@gmail.com"
+# Form notifications go to this inbox (defaults to dexmedix@gmail.com)
+NOTIFY_EMAIL="dexmedix@gmail.com"
 
 # Admin dashboard password (/admin)
 ADMIN_PASSWORD="dexmedix-admin"
@@ -78,17 +75,16 @@ NEXT_PUBLIC_SITE_URL="http://localhost:3000"
 SESSION_SECRET="change-me-to-a-long-random-string"
 ```
 
-### Gmail App Password
+### Resend setup
 
-1. Enable 2-Step Verification on the Google account.
-2. Google Account → Security → 2-Step Verification → **App passwords**.
-3. Create one (e.g. "dexmedix-smtp") and paste the 16-character value into
-   `SMTP_PASS`.
+1. Create a Resend account and generate an API key.
+2. Verify a domain in Resend and use an address from that domain for
+   `EMAIL_FROM`.
+3. Set `RESEND_API_KEY`, `EMAIL_FROM`, and optionally `NOTIFY_EMAIL` in the
+   deployment environment.
 
-**If SMTP is unset the site still works.** Bookings/messages are saved to the
-database first; the notification email is then skipped (not crashed) and the
-user still sees the success screen. Check the server logs — PII is never
-logged, only `emailSent: true/false`.
+If the Resend settings are missing or sending fails, the form still completes
+but the email will not be delivered. Check the server logs for the send status.
 
 ---
 

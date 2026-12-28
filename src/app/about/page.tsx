@@ -15,11 +15,33 @@ import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/ui/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Founder & Medical Director",
   description:
     "Meet John Ugwu Benjamin, Founder, CEO and Medical Director of DexMedix Diagnostics in Makurdi, Nigeria. Licensed Medical Laboratory Scientist and Clinical Chemical Pathologist.",
+  authors: [{ name: "John Ugwu Benjamin", url: site.founderLinkedIn }],
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: "John Ugwu Benjamin | Founder & Medical Director | DexMedix",
+    description:
+      "Meet John Ugwu Benjamin, Founder and Medical Director of DexMedix Diagnostics, a medical laboratory in Makurdi, Nigeria.",
+    url: "/about",
+    images: [
+      {
+        url: "/images/founder-john-ugwu-benjamin.png",
+        alt: "John Ugwu Benjamin, Founder, CEO and Medical Director of DexMedix Diagnostics",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "John Ugwu Benjamin | Founder & Medical Director | DexMedix",
+    description:
+      "Meet John Ugwu Benjamin, Founder and Medical Director of DexMedix Diagnostics in Makurdi, Nigeria.",
+    images: ["/images/founder-john-ugwu-benjamin.png"],
+  },
 };
 
 const values = [
@@ -89,7 +111,7 @@ export default function AboutPage() {
               />
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] bg-cloud-100 shadow-card">
                 <Image
-                  src="/images/dexmedix-founder-john-ugwu-benjamin.png"
+                  src="/images/founder-john-ugwu-benjamin.png"
                   alt="John Ugwu Benjamin, Founder, CEO and Medical Director of DexMedix Diagnostics"
                   fill
                   sizes="(min-width: 1024px) 35vw, 90vw"
