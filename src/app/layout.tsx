@@ -35,6 +35,9 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
+  verification: {
+    google: "zrbBxNRNuTGMrOLMzFI_bU0BytoIBkyBEamrH28NtFw",
+  },
   keywords: [
     "medical laboratory",
     "medical laboratory Makurdi",
