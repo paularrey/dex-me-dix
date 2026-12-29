@@ -180,6 +180,9 @@ export function Footer() {
           <p>
             © <CurrentYear /> {site.name} Diagnostics. All rights reserved.
           </p>
+          <p className="font-semibold uppercase tracking-[0.12em] text-navy-300">
+            Powered by Echelon Technologies
+          </p>
           <p className="flex items-center gap-4">
             <Link href="/privacy" className="transition hover:text-white">Privacy Policy</Link>
             <Link href="/terms" className="transition hover:text-white">Terms &amp; Conditions</Link>
