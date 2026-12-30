@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Inter, Sora, Fraunces } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/navbar";
@@ -88,6 +89,12 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${sora.variable} ${fraunces.variable}`}
     >
+      <Script
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9742734809647193"
+        strategy="beforeInteractive"
+        async
+        crossOrigin="anonymous"
+      />
       <body className="min-h-screen font-sans antialiased">
         <a
           href="#main-content"
