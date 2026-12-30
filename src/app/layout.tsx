@@ -92,18 +92,18 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${sora.variable} ${fraunces.variable}`}
     >
-      <Script
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9742734809647193"
-        strategy="beforeInteractive"
-        async
-        crossOrigin="anonymous"
-      />
-      <Script
-        src="https://d3u598arehftfk.cloudfront.net/prebid_hb_40927_46290.js"
-        strategy="beforeInteractive"
-        async
-      />
       <body className="min-h-screen font-sans antialiased">
+        <Script
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9742734809647193"
+          strategy="beforeInteractive"
+          async
+          crossOrigin="anonymous"
+        />
+        <Script
+          src="https://d3u598arehftfk.cloudfront.net/prebid_hb_40927_46290.js"
+          strategy="beforeInteractive"
+          async
+        />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-crimson-700 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"

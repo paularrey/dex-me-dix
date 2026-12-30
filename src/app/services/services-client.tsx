@@ -189,7 +189,7 @@ export function ServicesClient({ services }: { services: Service[] }) {
               </button>
             </div>
           ) : (
-            <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            <div className="mt-8 grid items-stretch gap-6 md:grid-cols-2 xl:grid-cols-3">
               {visible.map(({ service, tests }, i) => {
                 const tint =
                   tints[
@@ -199,10 +199,10 @@ export function ServicesClient({ services }: { services: Service[] }) {
                     ) % tints.length
                   ];
                 return (
-                  <Reveal key={service.slug} delay={i * 50} className="h-full">
+                  <Reveal key={service.slug} delay={i * 50}>
                     <Link
                       href={`/services/${service.slug}`}
-                      className="group flex h-full flex-col overflow-hidden rounded-[2rem] bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-card-hover"
+                      className="group flex flex-col overflow-hidden rounded-[2rem] bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-card-hover md:h-full"
                     >
                       <div
                         className={cn(
@@ -245,7 +245,7 @@ export function ServicesClient({ services }: { services: Service[] }) {
                         </p>
                       </div>
 
-                      <ul className="flex-1 divide-y divide-navy-100 px-6 pb-2 pt-1 sm:px-7">
+                      <ul className="divide-y divide-navy-100 px-6 pb-2 pt-1 sm:px-7 md:flex-1">
                         {tests.map((test) => (
                           <li
                             key={test.id}
@@ -274,7 +274,7 @@ export function ServicesClient({ services }: { services: Service[] }) {
                         ))}
                       </ul>
 
-                      <div className="mt-auto flex items-center justify-between border-t border-navy-100 px-6 py-4 sm:px-7">
+                      <div className="flex items-center justify-between border-t border-navy-100 px-6 py-4 sm:px-7 md:mt-auto">
                         <span className="text-xs font-bold uppercase tracking-[0.14em] text-navy-400">
                           {service.tests.length}{" "}
                           {service.tests.length === 1 ? "test" : "tests"}{" "}

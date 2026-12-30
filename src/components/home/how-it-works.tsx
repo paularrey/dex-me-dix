@@ -34,7 +34,12 @@ export function HowItWorks() {
           eyebrow="How it works"
           title="Three steps to"
           accent="clarity"
-          description="Booking a test with DexMedix takes about two minutes — no queues, no guesswork."
+          description={
+            <>
+              Booking a test with <strong>DexMedix</strong> takes about two
+              minutes — no queues, no guesswork.
+            </>
+          }
         />
 
         <div className="relative mt-16">

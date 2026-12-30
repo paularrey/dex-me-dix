@@ -31,50 +31,50 @@ export function Hero() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#FAF6F5] pb-12 pt-24 md:pb-16 md:pt-24">
+    <section className="relative overflow-hidden bg-[#FAF6F5] pb-8 pt-20 md:pb-16 md:pt-24">
       <Container>
         <motion.div
           variants={reduce ? undefined : container}
           initial={reduce ? undefined : "hidden"}
           animate={reduce ? undefined : "show"}
-          className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12"
+          className="grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12"
         >
           <div className="relative z-10 min-w-0">
             <h1 className="sr-only">DexMedix Diagnostics</h1>
 
-            <motion.div variants={reduce ? undefined : item} className="flex flex-col items-start">
-              <span className="relative h-40 w-36 translate-x-2 overflow-hidden bg-[#FAF6F5] sm:h-48 sm:w-44 md:h-60 md:w-56">
+            <motion.div variants={reduce ? undefined : item} className="flex flex-col items-center sm:items-start">
+              <span className="relative h-32 w-28 translate-x-0 overflow-hidden bg-[#FAF6F5] sm:h-48 sm:w-44 sm:translate-x-2 md:h-60 md:w-56">
                 <Image
                   src="/dexmedix-logo.png"
                   alt=""
                   fill
                   priority
                   sizes="(min-width: 768px) 224px, (min-width: 640px) 176px, 144px"
-                  className="origin-top scale-[1.68] object-contain object-top mix-blend-multiply"
+                  className="origin-top scale-[1.82] object-contain object-top mix-blend-multiply sm:scale-[1.72] md:scale-[1.68]"
                 />
               </span>
-              <h5 className="mt-2 text-2xl font-semibold tracking-tight text-[#0B1633] sm:text-3xl">
+              <h5 className="mt-2 text-center text-2xl font-bold tracking-tight text-[#0B1633] sm:text-left sm:text-3xl">
                 DexMedix
               </h5>
-              <p className="mt-0.5 text-xs font-bold uppercase tracking-[0.24em] text-[#B91C2E]">
+              <p className="mt-0.5 text-center text-xs font-bold uppercase tracking-[0.24em] text-[#B91C2E] sm:text-left">
                 Diagnostics
               </p>
             </motion.div>
 
             <motion.p
               variants={reduce ? undefined : item}
-              className="mt-3 text-base font-medium text-[#111827]/90 sm:text-lg"
+              className="mt-2 text-base font-medium text-[#111827]/90 sm:mt-3 sm:text-lg"
             >
               Diagnostic Before Medications
             </motion.p>
 
-            <motion.div variants={reduce ? undefined : item} className="mt-3 max-w-md">
+            <motion.div variants={reduce ? undefined : item} className="mt-2 max-w-md sm:mt-3">
               <ECGLine className="h-12" animate />
             </motion.div>
 
             <motion.div
               variants={reduce ? undefined : item}
-              className="hero-marquee mt-4"
+              className="hero-marquee mt-3 sm:mt-4"
               role="group"
               aria-label={marqueeItems.join(" · ")}
             >
@@ -98,24 +98,24 @@ export function Hero() {
 
             <motion.p
               variants={reduce ? undefined : item}
-              className="mt-4 max-w-xl text-base leading-relaxed text-[#111827]/80 sm:text-lg"
+              className="mt-3 max-w-xl text-sm leading-relaxed text-[#111827]/80 sm:mt-4 sm:text-lg"
             >
-              Led by a licensed Medical Laboratory Scientist with a Clinical
-              Chemical Pathologist Specialty, DexMedix provides diagnostic
-              testing in Makurdi, with home sample collection available.
+              Led by a licensed and certified Medical Laboratory Scientist
+              with a Clinical Chemical Pathologist Specialty, <strong>DexMedix</strong> provides
+              diagnostic testing in Makurdi, with home sample collection available.
             </motion.p>
 
-            <motion.div variants={reduce ? undefined : item} className="mt-5 flex flex-wrap items-center gap-3">
+            <motion.div variants={reduce ? undefined : item} className="mt-4 flex flex-wrap items-center gap-2 sm:mt-5 sm:gap-3">
               <Link
                 href="/book"
-                className="group inline-flex min-h-[52px] items-center gap-2 rounded-full bg-gradient-to-r from-crimson-700 to-crimson-500 px-8 text-base font-bold text-white shadow-crimson transition hover:-translate-y-0.5 hover:shadow-card-hover"
+                className="group inline-flex min-h-[52px] items-center gap-2 rounded-full bg-gradient-to-r from-crimson-700 to-crimson-500 px-4 text-base font-bold text-white shadow-crimson transition hover:-translate-y-0.5 hover:shadow-card-hover sm:px-8"
               >
                 Book a Test
                 <ArrowRight className="h-4.5 w-4.5 transition group-hover:translate-x-1" aria-hidden="true" />
               </Link>
               <Link
                 href="/services"
-                className="inline-flex min-h-[52px] items-center rounded-full border-2 border-navy-200 bg-[#FAF6F5] px-8 text-base font-bold text-navy-800 transition hover:border-navy-950"
+                className="inline-flex min-h-[52px] items-center rounded-full border-2 border-navy-200 bg-[#FAF6F5] px-4 text-base font-bold text-navy-800 transition hover:border-navy-950 sm:px-8"
               >
                 Explore Services
               </Link>
@@ -126,7 +126,7 @@ export function Hero() {
             variants={reduce ? undefined : item}
             className="relative mx-auto min-w-0 w-full max-w-md lg:max-w-[32rem]"
           >
-            <div className="relative aspect-[4/5] w-full">
+            <div className="relative aspect-[4/3] w-full sm:aspect-[4/5]">
               <Image
                 src="/images/dexmedix-founder-john-ugwu-benjamin2.png"
                 alt="John Ugwu Benjamin, Founder, CEO and Medical Director of DexMedix Diagnostics"

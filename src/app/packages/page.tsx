@@ -6,11 +6,26 @@ import { PackagesClient } from "./packages-client";
 export const metadata: Metadata = {
   title: "Test Packages",
   description:
-    "Compare DexMedix health screening packages in Makurdi, including Basic, Executive, Women's Health and Men's Health checks. Clear test lists support informed conversations about diagnosis and care.",
+    "Compare DexMedix health screening packages in Makurdi, including complete men's and women's health packages, Basic Health Check and Executive Check.",
 };
 
 export default async function PackagesPage() {
-  const packages = await getPackagesWithTests();
+  const packageOrder = [
+    "mens-health",
+    "womens-health",
+    "basic-health-check",
+    "executive-check",
+  ];
+  const packages = (await getPackagesWithTests()).sort(
+    (a, b) => {
+      const aOrder = packageOrder.indexOf(a.slug);
+      const bOrder = packageOrder.indexOf(b.slug);
+      return (
+        (aOrder < 0 ? packageOrder.length : aOrder) -
+        (bOrder < 0 ? packageOrder.length : bOrder)
+      );
+    }
+  );
 
   const popularSlug = packages.some((p) => p.slug === "executive-check")
     ? "executive-check"

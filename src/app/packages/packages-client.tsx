@@ -97,7 +97,10 @@ export function PackagesClient({
                       </p>
                     </div>
 
-                    <ul className="mt-7 flex-1 space-y-2.5 border-t border-navy-100 pt-7">
+                    <ul
+                      id={`package-tests-${pkg.slug}`}
+                      className="mt-7 flex-1 space-y-2.5 border-t border-navy-100 pt-7"
+                    >
                       {pkg.tests.slice(0, 6).map((test) => (
                         <li key={test.id} className="flex items-start gap-3">
                           <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-crimson-100 text-crimson-700">
@@ -114,7 +117,35 @@ export function PackagesClient({
                       ))}
                       {extra > 0 ? (
                         <li className="pl-8 text-xs font-bold uppercase tracking-[0.14em] text-navy-400">
-                          +{extra} more
+                          <details className="group">
+                            <summary className="cursor-pointer list-none text-left transition hover:text-crimson-700 [&::-webkit-details-marker]:hidden">
+                              <span className="group-open:hidden">
+                                +{extra} more
+                              </span>
+                              <span className="hidden group-open:inline">
+                                Show fewer
+                              </span>
+                            </summary>
+                            <ul className="mt-2 space-y-2.5">
+                              {pkg.tests.slice(6).map((test) => (
+                                <li
+                                  key={test.id}
+                                  className="flex items-start gap-3 normal-case tracking-normal"
+                                >
+                                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-crimson-100 text-crimson-700">
+                                    <Check
+                                      className="h-3 w-3"
+                                      strokeWidth={3}
+                                      aria-hidden="true"
+                                    />
+                                  </span>
+                                  <span className="text-sm font-semibold leading-snug text-navy-700">
+                                    {test.name}
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
+                          </details>
                         </li>
                       ) : null}
                     </ul>

@@ -84,7 +84,7 @@ export default async function PackageDetailPage({ params }: Props) {
                   {pkg.description}
                 </p>
                 <p className="mt-4 border-l-4 border-crimson-600 pl-4 text-sm leading-relaxed text-navy-500">
-                  At DexMedix, our principle is diagnosis before medications.
+                  At <strong>DexMedix</strong>, our principle is diagnosis before medications.
                   Screening results provide information to support a discussion
                   with your healthcare professional.
                 </p>

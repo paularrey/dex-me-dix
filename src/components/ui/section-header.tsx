@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Reveal } from "@/components/ui/reveal";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -20,7 +21,7 @@ export function SectionHeader({
   title: string;
   /** Italic serif accent word appended to the title. */
   accent?: string;
-  description?: string;
+  description?: ReactNode;
   align?: "center" | "left";
   className?: string;
   id?: string;

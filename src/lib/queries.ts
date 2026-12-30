@@ -45,7 +45,9 @@ export async function getFeaturedPackages() {
 }
 
 export async function getPackagesWithTests(): Promise<StaticPackage[]> {
-  return [...packages].sort(byPrice).map(withSortedTests);
+  return [...packages]
+    .sort(byPrice)
+    .map((pkg) => ({ ...pkg, tests: [...pkg.tests] }));
 }
 
 export async function getFeaturedPackagesWithTests(): Promise<StaticPackage[]> {
@@ -56,7 +58,7 @@ export async function getPackageBySlug(
   slug: string
 ): Promise<StaticPackage | null> {
   const pkg = packages.find((p) => p.slug === slug);
-  return pkg ? withSortedTests(pkg) : null;
+  return pkg ? { ...pkg, tests: [...pkg.tests] } : null;
 }
 
 export async function getTestimonials(): Promise<StaticTestimonial[]> {

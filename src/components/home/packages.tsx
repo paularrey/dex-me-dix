@@ -85,7 +85,10 @@ export function TestPackages({ packages }: { packages: Pkg[] }) {
                     </p>
                   </div>
 
-                  <ul className="mt-6 flex-1 space-y-2.5">
+                  <ul
+                    id={`home-package-tests-${pkg.slug}`}
+                    className="mt-6 flex-1 space-y-2.5"
+                  >
                     {pkg.tests.slice(0, MAX_INCLUSIONS).map((t) => (
                       <li key={t.name} className="flex items-start gap-2.5 text-sm text-navy-600">
                         <span
@@ -101,7 +104,41 @@ export function TestPackages({ packages }: { packages: Pkg[] }) {
                     ))}
                     {pkg.tests.length > MAX_INCLUSIONS ? (
                       <li className="pl-7.5 text-xs font-bold text-navy-400">
-                        + {pkg.tests.length - MAX_INCLUSIONS} more included
+                        <details className="group">
+                          <summary className="cursor-pointer list-none text-left transition hover:text-crimson-700 [&::-webkit-details-marker]:hidden">
+                            <span className="group-open:hidden">
+                              + {pkg.tests.length - MAX_INCLUSIONS} more
+                              included
+                            </span>
+                            <span className="hidden group-open:inline">
+                              Show fewer
+                            </span>
+                          </summary>
+                          <ul className="mt-2 space-y-2.5">
+                            {pkg.tests.slice(MAX_INCLUSIONS).map((t) => (
+                              <li
+                                key={t.name}
+                                className="flex items-start gap-2.5 text-sm text-navy-600"
+                              >
+                                <span
+                                  className={cn(
+                                    "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full",
+                                    popular
+                                      ? "bg-crimson-100 text-crimson-700"
+                                      : "bg-cloud-100 text-navy-700"
+                                  )}
+                                >
+                                  <Check
+                                    className="h-3 w-3"
+                                    strokeWidth={3}
+                                    aria-hidden="true"
+                                  />
+                                </span>
+                                {t.name}
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
                       </li>
                     ) : null}
                   </ul>

@@ -583,7 +583,7 @@ export function BookingForm({
                 aria-invalid={Boolean(errors.consent)}
               />
               <span className="text-sm leading-relaxed text-navy-600">
-                I consent to DexMedix collecting and processing my personal
+                I consent to <strong>DexMedix</strong> collecting and processing my personal
                 and health data for this booking, in line with the{" "}
                 <a href="/privacy" className="font-semibold text-crimson-600 underline">
                   Privacy Policy

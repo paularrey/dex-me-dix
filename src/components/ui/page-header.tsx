@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
@@ -25,7 +26,7 @@ export function PageHeader({
   accent?: string;
   /** Apply the italic serif accent styling to the entire title. */
   titleVariant?: "default" | "accent";
-  description?: string;
+  description?: ReactNode;
   crumbs?: Crumb[];
   className?: string;
 }) {

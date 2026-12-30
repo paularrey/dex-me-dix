@@ -6,7 +6,10 @@ import {
   GraduationCap,
   ArrowRight,
   HeartHandshake,
+  LockKeyhole,
   Microscope,
+  ShieldCheck,
+  Timer,
 } from "lucide-react";
 import { Container, Section } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
@@ -20,7 +23,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Founder & Medical Director",
   description:
-    "Meet John Ugwu Benjamin, Founder, CEO and Medical Director of DexMedix Diagnostics in Makurdi, Nigeria. Licensed Medical Laboratory Scientist with a Clinical Chemical Pathologist Specialty.",
+    "Meet John Ugwu Benjamin, Founder, CEO and Medical Director of DexMedix Diagnostics in Makurdi, Nigeria. Licensed and Certified Medical Laboratory Scientist with a Clinical Chemical Pathologist Specialty.",
   authors: [{ name: "John Ugwu Benjamin", url: site.founderLinkedIn }],
   alternates: { canonical: "/about" },
   openGraph: {
@@ -51,18 +54,23 @@ const values = [
     Icon: Microscope,
   },
   {
+    title: "Confidentiality",
+    body: "We protect personal information and test results, treating every record with discretion and respect.",
+    Icon: LockKeyhole,
+  },
+  {
+    title: "Rapid (TAT) Turnaround Time",
+    body: "We work to deliver test results promptly while maintaining careful checks and dependable accuracy.",
+    Icon: Timer,
+  },
+  {
     title: "Integrity",
     body: "We treat every sample and report with honesty, care and respect for the person behind the result.",
-    Icon: Award,
+    Icon: ShieldCheck,
   },
   {
-    title: "Service",
-    body: "We work to make accurate, ethical diagnostics more accessible to people across Benue State and beyond.",
-    Icon: HeartHandshake,
-  },
-  {
-    title: "Community",
-    body: "Community health outreaches and free testing for widows and vulnerable groups are part of our commitment to give back.",
+    title: "Compassionate Care",
+    body: "We meet every person with empathy, respect and clear communication throughout their care.",
     Icon: HeartHandshake,
   },
 ];
@@ -96,7 +104,14 @@ export default function AboutPage() {
         eyebrow="About us"
         title="Diagnostic before medications"
         titleVariant="accent"
-        description="DexMedix Diagnostics was founded by John Ugwu Benjamin, a licensed Medical Laboratory Scientist with a Clinical Chemical Pathologist Specialty, to bring accurate, ethical and affordable diagnostics to Benue State and beyond."
+        description={
+          <>
+            <strong>DexMedix</strong> Diagnostics was founded by John Ugwu
+            Benjamin, a licensed and certified Medical Laboratory Scientist
+            with a Clinical Chemical Pathologist Specialty, to bring accurate,
+            ethical and affordable diagnostics to Benue State and beyond.
+          </>
+        }
         crumbs={[{ label: "About" }]}
       />
 
@@ -126,37 +141,56 @@ export default function AboutPage() {
                 id="story-title"
                 eyebrow="Founder, CEO & Medical Director"
                 title="John Ugwu Benjamin"
-                accent="B.MLS, MLT, M.Sc, AMLSCN, ASLM"
               />
-              <p className="mt-5 text-base leading-relaxed text-navy-500">
-                John is a licensed Medical Laboratory Scientist with a Clinical
-                Chemical Pathologist Specialty and a decade of hands-on
-                experience in diagnostic medicine. He founded DexMedix
+              <p className="mt-2 text-sm font-normal not-italic text-navy-500">
+                B.MLS, M.Sc, MLT, AMLSCN, ASLM
+              </p>
+              <div className="mt-5 flex max-w-xl items-center gap-4 rounded-2xl border border-amber-200 bg-amber-50/80 p-4 sm:p-5">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-crimson-700 text-white">
+                  <Award className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-[0.65rem] font-bold uppercase tracking-[0.18em] text-crimson-700">
+                    Academic distinction
+                  </p>
+                  <h3 className="mt-0.5 font-heading text-lg font-extrabold leading-tight text-navy-950 sm:text-xl">
+                    Best Graduating Student
+                  </h3>
+                  <p className="mt-1 text-sm leading-snug text-navy-600">
+                    Clinical Chemical Pathology · Ebonyi State University
+                  </p>
+                </div>
+              </div>
+              <p className="mt-4 text-base leading-relaxed text-navy-500">
+                John is a licensed and certified Medical Laboratory Scientist
+                with a Clinical Chemical Pathologist Specialty and a decade of
+                hands-on experience in diagnostic medicine. He founded{" "}
+                <strong>DexMedix</strong>{" "}
                 Diagnostics in Makurdi with a clear conviction: diagnosis
                 should come before medications. A right diagnosis helps clinicians choose care
                 based on evidence; a wrong one can lead to inappropriate
                 treatment and wasted resources.
               </p>
               <p className="mt-4 text-base leading-relaxed text-navy-500">
-                He studied at Ahmadu Bello University (ABU), Zaria, and
-                Ebonyi State University (EBSU), where he graduated as the
-                department&apos;s Best Graduating Student in Clinical Chemical
-                Pathology. He currently serves in the Department of Clinical
-                Chemical Pathology at Federal Medical Centre (FMC), Makurdi,
-                handling biochemical investigations that support clinical
-                decisions.
+                After studying at Ahmadu Bello University (ABU), Zaria, and
+                Ebonyi State University (EBSU), he now serves in the Department
+                of Clinical Chemical Pathology at Federal Medical Centre (FMC),
+                Makurdi, handling biochemical investigations that support
+                clinical decisions.
               </p>
               <p className="mt-4 text-base leading-relaxed text-navy-500">
-                That experience informs his vision for DexMedix: a diagnostic
+                That experience informs his vision for{" "}
+                <strong>DexMedix</strong>: a diagnostic
                 centre doctors can trust and patients can rely on, where every
                 sample is treated as a person waiting for answers and every
                 result is handled with care and integrity.
               </p>
               <blockquote className="mt-6 border-l-4 border-crimson-600 pl-5 font-heading text-lg font-semibold leading-relaxed text-navy-800">
-                “At DEXMEDIX, we don&apos;t just run tests. We provide answers
-                that guide treatment, restore hope, and save lives. We take
-                your trust seriously and will always give you the truth in your
-                result, with accuracy and with care.”
+                “At <strong>DEXMEDIX</strong>, we don&apos;t just run tests, we
+                don&apos;t just want you well, WE WANT YOU WHOLE! We provide
+                answers that guide treatment, restore hope, and save lives. We
+                take your trust seriously and will always give you the truth in
+                your result, with accuracy and with care.”
                 <cite className="mt-3 block font-sans text-sm font-bold not-italic text-crimson-700">
                   John Ugwu Benjamin, CEO/MD
                 </cite>
@@ -176,17 +210,19 @@ export default function AboutPage() {
           <SectionHeader
             id="mv-title"
             eyebrow="Mission & Vision"
-            title="Accurate diagnostics for"
-            accent="better decisions"
+            title="WELLNESS and"
+            accent="WHOLENESS"
+            className="max-w-none lg:whitespace-nowrap"
           />
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             <Reveal className="h-full">
               <div className="flex h-full flex-col rounded-[2rem] bg-white p-8 shadow-card sm:p-10">
                 <Badge tone="crimson">Our Mission</Badge>
                 <p className="mt-6 text-lg leading-relaxed text-navy-600">
-                  To bring accurate, affordable and ethical diagnostics to
-                  people across Benue State and beyond, helping clinicians make
-                  informed decisions before treatment begins.
+                  To bring accurate, affordable and accessible medical
+                  diagnostic healthcare services to people across Benue State
+                  and beyond, helping clinicians make informed decisions before
+                  treatment begins.
                 </p>
               </div>
             </Reveal>
@@ -194,9 +230,10 @@ export default function AboutPage() {
               <div className="grain flex h-full flex-col rounded-[2rem] bg-navy-950 p-8 text-white shadow-card sm:p-10">
                 <Badge tone="amber">Our Vision</Badge>
                 <p className="mt-6 text-lg leading-relaxed text-white/80">
-                  To build a diagnostic centre that doctors can trust and
-                  patients can rely on, where each result is handled with
-                  precision, integrity and respect for the person behind it.
+                  To build and uphold a diagnostic centre that matches global
+                  standards where clinicians and patients can rely on, where
+                  each result is handled with precision, integrity and respect
+                  for the person behind it.
                 </p>
               </div>
             </Reveal>
@@ -211,7 +248,12 @@ export default function AboutPage() {
             id="values-title"
             eyebrow="Our Values"
             title="Quality · Accuracy · Care"
-            description="The standards John Ugwu Benjamin brings to DexMedix Diagnostics."
+            description={
+              <>
+                The standards John Ugwu Benjamin brings to <strong>DexMedix</strong>{" "}
+                Diagnostics.
+              </>
+            }
           />
           <Reveal delay={60}>
             <ul className="mt-10 flex flex-wrap justify-center gap-3">
