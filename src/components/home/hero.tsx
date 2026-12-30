@@ -100,9 +100,9 @@ export function Hero() {
               variants={reduce ? undefined : item}
               className="mt-4 max-w-xl text-base leading-relaxed text-[#111827]/80 sm:text-lg"
             >
-              Led by a licensed Medical Laboratory Scientist and Clinical
-              Chemical Pathologist, DexMedix provides diagnostic testing in
-              Makurdi, with home sample collection available.
+              Led by a licensed Medical Laboratory Scientist with a Clinical
+              Chemical Pathologist Specialty, DexMedix provides diagnostic
+              testing in Makurdi, with home sample collection available.
             </motion.p>
 
             <motion.div variants={reduce ? undefined : item} className="mt-5 flex flex-wrap items-center gap-3">

@@ -14,6 +14,7 @@ export function PageHeader({
   eyebrow,
   title,
   accent,
+  titleVariant = "default",
   description,
   crumbs,
   className,
@@ -22,6 +23,8 @@ export function PageHeader({
   title: string;
   /** Italic serif accent word appended to the title. */
   accent?: string;
+  /** Apply the italic serif accent styling to the entire title. */
+  titleVariant?: "default" | "accent";
   description?: string;
   crumbs?: Crumb[];
   className?: string;
@@ -60,9 +63,15 @@ export function PageHeader({
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-500">
           {eyebrow}
         </p>
-        <h1 className="mt-4 max-w-3xl font-heading text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+        <h1
+          className={cn(
+            titleVariant === "accent"
+              ? "accent-word mt-4 max-w-none whitespace-nowrap text-[clamp(1rem,5.2vw,3.75rem)] leading-[1.08]"
+              : "mt-4 max-w-3xl font-heading text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl"
+          )}
+        >
           {title}
-          {accent ? (
+          {accent && titleVariant === "default" ? (
             <>
               {" "}
               <span className="accent-word">{accent}</span>

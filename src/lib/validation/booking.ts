@@ -23,12 +23,10 @@ export const bookingSchema = z
     fullName: z.string().trim().min(2, "Enter your full name").max(120),
     email: z.email("Enter a valid email address").max(160),
     phone,
-    dateOfBirth: z
+    age: z
       .string()
-      .regex(/^\d{4}-\d{2}-\d{2}$/, "Enter your date of birth")
-      .refine((v) => new Date(v).getTime() < Date.now(), {
-        message: "Date of birth must be in the past",
-      }),
+      .trim()
+      .regex(/^(?:0|[1-9]\d?|1[01]\d|120)$/, "Enter an age from 0 to 120 in whole years"),
     gender: z.enum(["female", "male", "other"], "Select your gender"),
     address: z.string().trim().min(5, "Enter your address").max(300),
 

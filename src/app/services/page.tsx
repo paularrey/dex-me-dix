@@ -6,7 +6,7 @@ import { ServicesClient } from "./services-client";
 export const metadata: Metadata = {
   title: "Laboratory Services",
   description:
-    "Explore blood, urine, microbiology, hormonal, molecular and specialist diagnostic testing at DexMedix in Makurdi, led by Medical Laboratory Scientist and Clinical Chemical Pathologist John Ugwu Benjamin.",
+    "Explore blood, urine, microbiology, hormonal, molecular and specialist diagnostic testing at DexMedix in Makurdi, led by John Ugwu Benjamin, a Medical Laboratory Scientist with a Clinical Chemical Pathologist Specialty.",
 };
 
 export default async function ServicesPage() {

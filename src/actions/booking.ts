@@ -73,7 +73,7 @@ export async function submitBooking(
     fullName: input.fullName,
     email: input.email,
     phone: input.phone,
-    dateOfBirth: input.dateOfBirth,
+    age: input.age,
     gender: input.gender,
     address: input.address,
     itemType: input.itemType,

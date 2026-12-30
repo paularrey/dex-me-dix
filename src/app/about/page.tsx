@@ -20,7 +20,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Founder & Medical Director",
   description:
-    "Meet John Ugwu Benjamin, Founder, CEO and Medical Director of DexMedix Diagnostics in Makurdi, Nigeria. Licensed Medical Laboratory Scientist and Clinical Chemical Pathologist.",
+    "Meet John Ugwu Benjamin, Founder, CEO and Medical Director of DexMedix Diagnostics in Makurdi, Nigeria. Licensed Medical Laboratory Scientist with a Clinical Chemical Pathologist Specialty.",
   authors: [{ name: "John Ugwu Benjamin", url: site.founderLinkedIn }],
   alternates: { canonical: "/about" },
   openGraph: {
@@ -94,9 +94,9 @@ export default function AboutPage() {
     <>
       <PageHeader
         eyebrow="About us"
-        title="Diagnosis before"
-        accent="medications"
-        description="DexMedix Diagnostics was founded by John Ugwu Benjamin, a licensed Medical Laboratory Scientist and Clinical Chemical Pathologist, to bring accurate, ethical and affordable diagnostics to Benue State and beyond."
+        title="Diagnostic before medications"
+        titleVariant="accent"
+        description="DexMedix Diagnostics was founded by John Ugwu Benjamin, a licensed Medical Laboratory Scientist with a Clinical Chemical Pathologist Specialty, to bring accurate, ethical and affordable diagnostics to Benue State and beyond."
         crumbs={[{ label: "About" }]}
       />
 
@@ -129,11 +129,11 @@ export default function AboutPage() {
                 accent="B.MLS, MLT, M.Sc, AMLSCN, ASLM"
               />
               <p className="mt-5 text-base leading-relaxed text-navy-500">
-                John is a licensed Medical Laboratory Scientist and Clinical
-                Chemical Pathologist with a decade of hands-on experience in
-                diagnostic medicine. He founded DexMedix Diagnostics in Makurdi
-                with a clear conviction: diagnosis should come before
-                medications. A right diagnosis helps clinicians choose care
+                John is a licensed Medical Laboratory Scientist with a Clinical
+                Chemical Pathologist Specialty and a decade of hands-on
+                experience in diagnostic medicine. He founded DexMedix
+                Diagnostics in Makurdi with a clear conviction: diagnosis
+                should come before medications. A right diagnosis helps clinicians choose care
                 based on evidence; a wrong one can lead to inappropriate
                 treatment and wasted resources.
               </p>

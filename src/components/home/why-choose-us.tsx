@@ -63,7 +63,7 @@ export function WhyChooseUs() {
               </p>
               <div className="mt-3 flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true" />
-                <p className="text-xs font-semibold text-white/90">Licensed Medical Laboratory Scientist & Clinical Chemical Pathologist</p>
+                <p className="text-xs font-semibold text-white/90">Licensed Medical Laboratory Scientist · Clinical Chemical Pathologist Specialty</p>
               </div>
             </div>
           </Reveal>

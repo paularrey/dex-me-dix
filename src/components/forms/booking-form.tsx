@@ -79,7 +79,7 @@ export function BookingForm({
       fullName: "",
       email: "",
       phone: "",
-      dateOfBirth: "",
+      age: "",
       gender: undefined,
       address: "",
       itemType: undefined,
@@ -252,18 +252,22 @@ export function BookingForm({
           </div>
 
           <div>
-            <label className={labelClass} htmlFor="dateOfBirth">
-              Date of birth <span className="text-red-500">*</span>
+            <label className={labelClass} htmlFor="age">
+              Age (years) <span className="text-red-500">*</span>
             </label>
             <input
-              id="dateOfBirth"
-              type="date"
-              autoComplete="bday"
+              id="age"
+              type="number"
+              min={0}
+              max={120}
+              step={1}
+              inputMode="numeric"
+              placeholder="Enter age in years"
               className={inputClass}
-              aria-invalid={Boolean(errors.dateOfBirth)}
-              {...register("dateOfBirth")}
+              aria-invalid={Boolean(errors.age)}
+              {...register("age")}
             />
-            <FieldError message={errors.dateOfBirth?.message} />
+            <FieldError message={errors.age?.message} />
           </div>
 
           <div>

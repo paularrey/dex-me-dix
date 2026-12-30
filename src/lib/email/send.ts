@@ -71,7 +71,7 @@ export type BookingMailInput = {
   fullName: string;
   email: string;
   phone: string;
-  dateOfBirth: string;
+  age: string;
   gender: string;
   address: string;
   testTypeLabel: string;
@@ -106,7 +106,7 @@ export function bookingRows(b: BookingMailInput, submittedAt: string): FieldRow[
     { label: "Full name", value: b.fullName },
     { label: "Email", value: b.email },
     { label: "Phone", value: b.phone },
-    { label: "Date of birth", value: b.dateOfBirth },
+    { label: "Age", value: `${b.age} years` },
     { label: "Gender", value: labelGender[b.gender] ?? b.gender },
     { label: "Address", value: b.address },
     { label: "Test type", value: `${b.itemType === "package" ? "Package" : "Service"} — ${b.testTypeLabel}` },

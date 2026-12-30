@@ -19,7 +19,7 @@ const sections = [
   },
   {
     heading: "2. What we collect",
-    body: "Through booking and contact forms we collect: your name, email address, phone number, date of birth, gender, address, the test or package you selected, your preferred collection date and time, and any clinical notes, conditions or emergency contact details you choose to provide. We also record a timestamp and submission reference.",
+    body: "Through booking and contact forms we collect: your name, email address, phone number, age, gender, address, the test or package you selected, your preferred collection date and time, and any clinical notes, conditions or emergency contact details you choose to provide. We also record a timestamp and submission reference.",
   },
   {
     heading: "3. Why we process it",
