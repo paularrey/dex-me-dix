@@ -29,6 +29,7 @@ export function ECGLine({
   const flat = "M0 30 H120 l6 -6 6 12 6 -6 H800";
 
   const strokeWidth = variant === "hero" ? 3 : 2;
+  const live = variant === "hero" && animate;
 
   return (
     <div className={cn("w-full overflow-hidden", className)} aria-hidden="true">
@@ -47,15 +48,45 @@ export function ECGLine({
             <stop offset="100%" stopColor={color} stopOpacity="0.15" />
           </linearGradient>
         </defs>
-        <path
-          d={variant === "flatline" ? flat : path}
-          stroke={`url(#ecg-${id})`}
-          strokeWidth={strokeWidth}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className={animate ? "ecg-path" : undefined}
-          style={{ ["--ecg-length" as string]: "2400" }}
-        />
+        {live ? (
+          <>
+            <path
+              d={path}
+              stroke={`url(#ecg-${id})`}
+              strokeWidth={strokeWidth}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              opacity="0.22"
+            />
+            <g className="ecg-live-track">
+              <path
+                d={path}
+                stroke={`url(#ecg-${id})`}
+                strokeWidth={strokeWidth}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d={path}
+                transform="translate(800 0)"
+                stroke={`url(#ecg-${id})`}
+                strokeWidth={strokeWidth}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </g>
+          </>
+        ) : (
+          <path
+            d={variant === "flatline" ? flat : path}
+            stroke={`url(#ecg-${id})`}
+            strokeWidth={strokeWidth}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className={animate ? "ecg-path" : undefined}
+            style={{ ["--ecg-length" as string]: "2400" }}
+          />
+        )}
       </svg>
     </div>
   );
