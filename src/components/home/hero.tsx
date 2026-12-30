@@ -126,7 +126,7 @@ export function Hero() {
             variants={reduce ? undefined : item}
             className="relative mx-auto min-w-0 w-full max-w-md lg:max-w-[32rem]"
           >
-            <div className="relative aspect-[4/3] w-full sm:aspect-[4/5]">
+            <div className="relative aspect-square w-full sm:aspect-[4/5]">
               <Image
                 src="/images/dexmedix-founder-john-ugwu-benjamin2.png"
                 alt="John Ugwu Benjamin, Founder, CEO and Medical Director of DexMedix Diagnostics"
@@ -137,7 +137,7 @@ export function Hero() {
               />
               <div
                 aria-hidden="true"
-                className="hero-portrait-fade pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[36%]"
+                className="hero-portrait-fade pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[20%] sm:h-[36%]"
               />
             </div>
             <p className="mt-2 flex items-center justify-center gap-2.5 text-center text-xs font-semibold uppercase tracking-[0.14em] sm:text-sm">

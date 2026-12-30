@@ -79,10 +79,8 @@ const expertise = [
   "Clinical Chemical Pathology",
   "Organ function, metabolic and biochemical profiling",
   "Liver and kidney function testing",
-  "Haematology, microbiology, serology and urinalysis",
   "Hormonal, fertility, thyroid and reproductive testing",
-  "Molecular and genetic diagnostics, including DNA paternity testing and PCR",
-  "Infectious disease testing, including HIV, hepatitis B and C, malaria, typhoid and viral load testing",
+  "Molecular and genetic diagnostics, including DNA paternity testing, PCR and viral load testing",
   "Quality management and laboratory best practice",
 ];
 
