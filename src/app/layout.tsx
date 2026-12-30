@@ -39,6 +39,9 @@ export const metadata: Metadata = {
   verification: {
     google: "zrbBxNRNuTGMrOLMzFI_bU0BytoIBkyBEamrH28NtFw",
   },
+  other: {
+    "google-adsense-account": "ca-pub-9742734809647193",
+  },
   keywords: [
     "medical laboratory",
     "medical laboratory Makurdi",
