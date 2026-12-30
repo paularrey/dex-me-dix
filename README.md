@@ -82,6 +82,8 @@ SESSION_SECRET="change-me-to-a-long-random-string"
    `EMAIL_FROM`.
 3. Set `RESEND_API_KEY`, `EMAIL_FROM`, and optionally `NOTIFY_EMAIL` in the
    deployment environment.
+4. Set `NEXT_PUBLIC_SITE_URL` to `https://dexmedix.com.ng` in the deployment
+   environment so canonical metadata and `/sitemap.xml` use the production URL.
 
 If the Resend settings are missing or sending fails, the form still completes
 but the email will not be delivered. Check the server logs for the send status.
