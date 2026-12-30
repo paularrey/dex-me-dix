@@ -98,6 +98,11 @@ export default function RootLayout({
         async
         crossOrigin="anonymous"
       />
+      <Script
+        src="https://d3u598arehftfk.cloudfront.net/prebid_hb_40927_46290.js"
+        strategy="beforeInteractive"
+        async
+      />
       <body className="min-h-screen font-sans antialiased">
         <a
           href="#main-content"
