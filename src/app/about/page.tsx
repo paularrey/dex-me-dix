@@ -246,6 +246,7 @@ export default function AboutPage() {
             id="values-title"
             eyebrow="Our Values"
             title="Quality · Accuracy · Compassionate Care"
+            className="max-w-none lg:[&>h2]:whitespace-nowrap lg:[&>h2]:text-3xl xl:[&>h2]:text-4xl"
             description={
               <>
                 The standards John Ugwu Benjamin brings to <strong>DexMedix</strong>{" "}
