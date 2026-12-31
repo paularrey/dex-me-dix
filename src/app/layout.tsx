@@ -65,10 +65,10 @@ export const metadata: Metadata = {
     description: site.description,
     images: [
       {
-        url: "/images/dexmedix-founder-john-ugwu-benjamin.png",
-        width: 768,
-        height: 768,
-        alt: "John Ugwu Benjamin, Founder, CEO and Medical Director of DexMedix Diagnostics",
+        url: "/images/dexmedix-social-preview.png",
+        width: 1024,
+        height: 1024,
+        alt: "DexMedix Diagnostics logo",
       },
     ],
   },
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${site.name} — ${site.tagline}`,
     description: site.description,
-    images: ["/images/dexmedix-founder-john-ugwu-benjamin.png"],
+    images: ["/images/dexmedix-social-preview.png"],
   },
   robots: {
     index: true,

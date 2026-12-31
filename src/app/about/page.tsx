@@ -33,8 +33,10 @@ export const metadata: Metadata = {
     url: "/about",
     images: [
       {
-        url: "/images/founder-john-ugwu-benjamin-about.png",
-        alt: "John Ugwu Benjamin, Founder, CEO and Medical Director of DexMedix Diagnostics",
+        url: "/images/dexmedix-social-preview.png",
+        width: 1024,
+        height: 1024,
+        alt: "DexMedix Diagnostics logo",
       },
     ],
   },
@@ -43,7 +45,7 @@ export const metadata: Metadata = {
     title: "John Ugwu Benjamin | Founder & Medical Director | DexMedix",
     description:
       "Meet John Ugwu Benjamin, Founder and Medical Director of DexMedix Diagnostics in Makurdi, Nigeria.",
-    images: ["/images/founder-john-ugwu-benjamin-about.png"],
+    images: ["/images/dexmedix-social-preview.png"],
   },
 };
 
