@@ -22,9 +22,13 @@ export function ECGLine({
 }) {
   const id = useId();
 
-  // One full heartbeat cycle, mirrored twice so the line fills wide containers.
-  const path =
+  const dividerPath =
     "M0 30 H80 l12 -22 10 44 12 -58 12 46 10 -10 H260 l12 -22 10 44 12 -58 12 46 10 -10 H520 l12 -22 10 44 12 -58 12 46 10 -10 H800";
+
+  const path =
+    variant === "hero"
+      ? "M0 30 H40 l8 0 10 -16 8 34 10 -48 12 40 8 -10 H200 l8 0 10 -16 8 34 10 -48 12 40 8 -10 H360 l8 0 10 -16 8 34 10 -48 12 40 8 -10 H520 l8 0 10 -16 8 34 10 -48 12 40 8 -10 H680 l8 0 10 -16 8 34 10 -48 12 40 8 -10 H800"
+      : dividerPath;
 
   const flat = "M0 30 H120 l6 -6 6 12 6 -6 H800";
 
@@ -49,33 +53,23 @@ export function ECGLine({
           </linearGradient>
         </defs>
         {live ? (
-          <>
+          <g className="ecg-live-track">
             <path
               d={path}
               stroke={`url(#ecg-${id})`}
               strokeWidth={strokeWidth}
               strokeLinecap="round"
               strokeLinejoin="round"
-              opacity="0.22"
             />
-            <g className="ecg-live-track">
-              <path
-                d={path}
-                stroke={`url(#ecg-${id})`}
-                strokeWidth={strokeWidth}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path
-                d={path}
-                transform="translate(800 0)"
-                stroke={`url(#ecg-${id})`}
-                strokeWidth={strokeWidth}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </g>
-          </>
+            <path
+              d={path}
+              transform="translate(800 0)"
+              stroke={`url(#ecg-${id})`}
+              strokeWidth={strokeWidth}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </g>
         ) : (
           <path
             d={variant === "flatline" ? flat : path}

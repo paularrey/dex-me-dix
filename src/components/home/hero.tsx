@@ -7,17 +7,6 @@ import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { ECGLine } from "@/components/ui/ecg-line";
 
-const marqueeItems = [
-  "WELLNESS",
-  "WHOLENESS",
-  "CLARITY FIRST",
-  "ACCURATE DIAGNOSTICS",
-  "PEACE OF MIND",
-  "SOFT LIFE, STRONG VITALS",
-  "STEADY PULSE",
-  "YOUR HEALTH, OUR PRIORITY",
-];
-
 export function Hero() {
   const reduce = useReducedMotion();
 
@@ -53,8 +42,8 @@ export function Hero() {
                   className="origin-top scale-[1.82] object-contain object-top mix-blend-multiply sm:scale-[1.72] md:scale-[1.68]"
                 />
               </span>
-              <h5 className="mt-2 text-center text-2xl font-bold tracking-tight text-[#0B1633] sm:text-left sm:text-3xl">
-                DexMedix
+              <h5 className="mt-2 text-center text-5xl font-extrabold tracking-tight text-blue-800 sm:text-left sm:text-6xl lg:text-[80px] lg:leading-none">
+                DEXMEDIX
               </h5>
               <p className="mt-0.5 text-center text-xs font-bold uppercase tracking-[0.24em] text-[#B91C2E] sm:text-left">
                 Diagnostics
@@ -65,45 +54,50 @@ export function Hero() {
               variants={reduce ? undefined : item}
               className="mt-2 text-base font-medium text-[#111827]/90 sm:mt-3 sm:text-lg"
             >
-              Diagnostic Before Medications
+              Diagnosis Before Medications
             </motion.p>
 
             <motion.div variants={reduce ? undefined : item} className="mt-2 max-w-md sm:mt-3">
               <ECGLine className="h-12" animate />
             </motion.div>
 
-            <motion.div
-              variants={reduce ? undefined : item}
-              className="hero-marquee mt-3 sm:mt-4"
-              role="group"
-              aria-label={marqueeItems.join(" · ")}
-            >
-              <div className="hero-marquee-track">
-                {[false, true].map((duplicate) => (
-                  <div
-                    key={String(duplicate)}
-                    className={`hero-marquee-group${duplicate ? " hero-marquee-group-duplicate" : ""}`}
-                    aria-hidden={duplicate}
-                  >
-                    {marqueeItems.map((phrase) => (
-                      <span className="hero-marquee-item" key={phrase}>
-                        {phrase}
-                        <span className="hero-marquee-separator" aria-hidden="true">·</span>
-                      </span>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-
             <motion.p
               variants={reduce ? undefined : item}
-              className="mt-3 max-w-xl text-sm leading-relaxed text-[#111827]/80 sm:mt-4 sm:text-lg"
+              className="mt-4 font-heading text-xl font-extrabold tracking-tight text-[#0B1633] sm:mt-5 sm:text-2xl"
             >
-              Led by a licensed and certified Medical Laboratory Scientist
-              with a Clinical Chemical Pathologist Specialty, <strong>DexMedix</strong> provides
-              diagnostic testing in Makurdi, with home sample collection available.
+              <span className="inline-block border-b-2 border-blue-200 pb-1 text-blue-800">
+                Wellness{" "}
+                <span className="font-serif font-semibold italic text-[#B91C2E]">
+                  And Wholeness
+                </span>
+              </span>
             </motion.p>
+
+            <motion.div
+              variants={reduce ? undefined : item}
+              className="mt-4 max-w-xl space-y-3 rounded-2xl border border-blue-100 border-l-4 border-l-crimson-700 bg-white/90 p-4 text-sm leading-relaxed text-[#111827]/80 shadow-card sm:mt-5 sm:p-5 sm:text-base"
+            >
+              <p>
+                <strong className="font-bold text-[#0B1633]">DEXMEDIX DIAGNOSTICS LTD</strong>{" "}
+                is a modern medical laboratory diagnostic facility equipped with standard
+                equipment and cutting-edge technology, committed to delivering accurate,
+                reliable, and dependable results.
+              </p>
+              <p>
+                Founded by{" "}
+                <strong className="font-bold text-[#0B1633]">JOHN UGWU BENJAMIN</strong>, a
+                licensed and certified Medical Laboratory Scientist and Clinical Chemical
+                Pathologist by specialty, alongside a team of dedicated medical professionals
+                and partners, DEXMEDIX was established to bridge the gap between guesswork and
+                proper treatment.
+              </p>
+              <p>
+                Because we believe no patient should be treated blindly.{" "}
+                <strong className="font-bold text-[#0B1633]">
+                  Diagnosis must come before medications.
+                </strong>
+              </p>
+            </motion.div>
 
             <motion.div variants={reduce ? undefined : item} className="mt-4 flex flex-wrap items-center gap-2 sm:mt-5 sm:gap-3">
               <Link

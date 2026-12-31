@@ -174,52 +174,13 @@ h1, h2, h3, h4, h5, h6 {
   );
 }
 
-.hero-marquee {
-  min-width: 0;
-  overflow: hidden;
-  border-block: 1px solid rgba(11, 22, 51, 0.12);
-  padding-block: 0.55rem;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-}
-
-.hero-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: hero-marquee-scroll 36s linear infinite;
-}
-
-.hero-marquee:hover .hero-marquee-track {
-  animation-play-state: paused;
-}
-
-.hero-marquee-group {
-  display: flex;
-  flex: none;
-  align-items: center;
-  padding-right: 1rem;
-  white-space: nowrap;
-}
-
-.hero-marquee-item {
-  display: inline-flex;
-  align-items: center;
-  color: #0B1633;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  white-space: nowrap;
-}
-
-.hero-marquee-separator {
-  margin-inline: 0.75rem;
-  color: #B91C2E;
-  font-size: 0.9em;
-  font-weight: 400;
-}
-
-@keyframes hero-marquee-scroll {
-  to { transform: translateX(-50%); }
+.about-portrait-fade {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255, 255, 255, 0.75) 68%,
+    #ffffff 100%
+  );
 }
 
 @keyframes ecg-live-sweep {
@@ -263,7 +224,7 @@ h1, h2, h3, h4, h5, h6 {
 .ecg-live-track {
   transform-box: view-box;
   transform-origin: 0 0;
-  animation: ecg-live-sweep 9s linear infinite;
+  animation: ecg-live-sweep 5s linear infinite;
   will-change: transform;
 }
 
@@ -271,15 +232,6 @@ h1, h2, h3, h4, h5, h6 {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
-  .hero-marquee {
-    overflow-x: auto;
-    mask-image: none;
-    -webkit-mask-image: none;
-    scrollbar-width: none;
-  }
-  .hero-marquee::-webkit-scrollbar { display: none; }
-  .hero-marquee-track { animation: none !important; }
-  .hero-marquee-group-duplicate { display: none; }
   .animate-float,
   .animate-pulse-soft,
   .animate-flatline,

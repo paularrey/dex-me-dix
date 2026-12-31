@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import {
   MapPin,
   Phone,
@@ -21,6 +20,7 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const mapQuery = encodeURIComponent(site.address);
   const cards = [
     {
       label: "Visit the lab",
@@ -33,7 +33,7 @@ export default function ContactPage() {
     {
       label: "Call us",
       value: site.phone,
-      hint: "Mon–Fri 8:00 AM – 6:00 PM",
+      hint: "Mon–Fri 7:00 AM – 9:00 PM · Sat 7:00 AM – 6:00 PM",
       Icon: Phone,
       href: `tel:${site.phoneHref}`,
       tint: "bg-navy-100 text-navy-700",
@@ -132,13 +132,13 @@ export default function ContactPage() {
                 {/* Map placeholder */}
                 <div className="overflow-hidden rounded-[2rem] border border-cloud-200 bg-white shadow-card">
                   <div className="relative aspect-[16/9] bg-cloud-100">
-                    {/* TODO: replace with an embedded Google/Apple map */}
-                    <Image
-                      src="/images/map-placeholder.jpg"
-                      alt="Map placeholder showing the DexMedix location in Makurdi, Benue State"
-                      fill
-                      sizes="(min-width: 1024px) 40vw, 100vw"
-                      className="object-cover"
+                    <iframe
+                      src={`https://maps.google.com/maps?q=${mapQuery}&output=embed`}
+                      title="Map showing DexMedix Diagnostics in Makurdi, Benue State"
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      allowFullScreen
+                      className="absolute inset-0 h-full w-full border-0"
                     />
                     <span
                       className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-crimson-700 text-white shadow-crimson"
@@ -147,7 +147,7 @@ export default function ContactPage() {
                       <MapPin className="h-6 w-6" />
                     </span>
                     <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-navy-800 shadow">
-                      Ankpa quarter, Makurdi, Benue state
+                      Ankpa quarter, Makurdi, Benue State
                     </span>
                   </div>
                   <div className="flex items-start justify-between gap-4 p-6">
@@ -160,7 +160,7 @@ export default function ContactPage() {
                       </p>
                     </div>
                     <a
-                      href="https://maps.google.com/?q=Jerome+Hwande+Street+Makurdi+Benue"
+                      href={`https://maps.google.com/?q=${mapQuery}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full bg-navy-950 px-5 py-2.5 text-xs font-bold text-white transition hover:-translate-y-0.5 hover:bg-navy-800"

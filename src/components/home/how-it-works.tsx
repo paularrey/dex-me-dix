@@ -1,5 +1,6 @@
 import { MousePointerClick, CalendarDays, TestTubeDiagonal } from "lucide-react";
 import { Container, Section } from "@/components/ui/container";
+import { Badge } from "@/components/ui/badge";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Reveal } from "@/components/ui/reveal";
 
@@ -19,7 +20,7 @@ const steps = [
   {
     num: "03",
     title: "Get your results",
-    body: "We collect your sample and process your tests. Turnaround depends on the tests selected; check each listing for typical timing.",
+    body: "We collect your sample and process your tests. Results are available in soft and hard copy. Turnaround depends on the tests selected; check each listing for typical timing.",
     Icon: TestTubeDiagonal,
   },
 ];
@@ -29,17 +30,13 @@ export function HowItWorks() {
   return (
     <Section id="how-it-works" ariaLabelledBy="how-title" className="bg-cloud-100">
       <Container>
+        <div className="mb-3 text-center">
+          <Badge tone="crimson">Book a test</Badge>
+        </div>
         <SectionHeader
           id="how-title"
           eyebrow="How it works"
-          title="Three steps to"
-          accent="clarity"
-          description={
-            <>
-              Booking a test with <strong>DexMedix</strong> takes about two
-              minutes — no queues, no guesswork.
-            </>
-          }
+          title="Three Simple Steps"
         />
 
         <div className="relative mt-16">

@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     url: "/about",
     images: [
       {
-        url: "/images/founder-john-ugwu-benjamin.png",
+        url: "/images/founder-john-ugwu-benjamin-about.png",
         alt: "John Ugwu Benjamin, Founder, CEO and Medical Director of DexMedix Diagnostics",
       },
     ],
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: "John Ugwu Benjamin | Founder & Medical Director | DexMedix",
     description:
       "Meet John Ugwu Benjamin, Founder and Medical Director of DexMedix Diagnostics in Makurdi, Nigeria.",
-    images: ["/images/founder-john-ugwu-benjamin.png"],
+    images: ["/images/founder-john-ugwu-benjamin-about.png"],
   },
 };
 
@@ -76,21 +76,21 @@ const values = [
 ];
 
 const expertise = [
+  "Molecular and genetic diagnostics, including DNA paternity testing, PCR and viral load testing",
   "Clinical Chemical Pathology",
+  "Hormonal, fertility, thyroid and reproductive testing",
   "Organ function, metabolic and biochemical profiling",
   "Liver and kidney function testing",
-  "Hormonal, fertility, thyroid and reproductive testing",
-  "Molecular and genetic diagnostics, including DNA paternity testing, PCR and viral load testing",
   "Quality management and laboratory best practice",
 ];
 
 const qualifications = [
+  "Best Graduating Student, Clinical Chemical Pathology Department, Ebonyi State University",
   "Licensed and certified Medical Laboratory Scientist",
   "Clinical Chemical Pathology specialist",
   "Medical Laboratory Science Council of Nigeria (MLSCN), RA/MLS",
-  "Associate Member, Medical Laboratory Science Council of Nigeria (AMLSCN)",
+  "Associate Member, Medical Laboratory Science Council of Nigeria (AMLSCN BENUE STATE)",
   "Associate Member, African Society of Laboratory Medicine (ASLM)",
-  "Best Graduating Student, Clinical Chemical Pathology, Ebonyi State University",
   "Alumnus, Ahmadu Bello University, Zaria",
   "A decade of clinical diagnostic experience",
 ];
@@ -116,19 +116,19 @@ export default function AboutPage() {
       {/* Story */}
       <Section className="bg-white" ariaLabelledBy="story-title">
         <Container>
-          <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
-            <Reveal className="relative mx-auto w-full max-w-md">
-              <div
-                aria-hidden="true"
-                className="absolute -left-10 -top-10 h-32 w-32 rounded-full bg-blush-200"
-              />
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] bg-cloud-100 shadow-card">
+          <div className="grid items-start gap-14 lg:grid-cols-2 lg:gap-16">
+            <Reveal className="relative mx-auto w-full max-w-[30rem] lg:mx-0">
+              <div className="relative aspect-[768/803] w-full">
                 <Image
-                  src="/images/founder-john-ugwu-benjamin.png"
+                  src="/images/founder-john-ugwu-benjamin-about.png"
                   alt="John Ugwu Benjamin, Founder, CEO and Medical Director of DexMedix Diagnostics"
                   fill
-                  sizes="(min-width: 1024px) 35vw, 90vw"
-                  className="object-cover"
+                  sizes="(min-width: 1024px) 40vw, 90vw"
+                  className="hero-founder-mask object-cover object-center"
+                />
+                <div
+                  aria-hidden="true"
+                  className="about-portrait-fade pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[36%]"
                 />
               </div>
             </Reveal>
@@ -184,8 +184,8 @@ export default function AboutPage() {
                 result is handled with care and integrity.
               </p>
               <blockquote className="mt-6 border-l-4 border-crimson-600 pl-5 font-heading text-lg font-semibold leading-relaxed text-navy-800">
-                “At <strong>DEXMEDIX</strong>, we don&apos;t just run tests, we
-                don&apos;t just want you well, WE WANT YOU WHOLE! We provide
+                “At <strong>DEXMEDIX</strong>, we don&apos;t just run tests! We
+                don&apos;t just want you well! WE WANT YOU WHOLE! We provide
                 answers that guide treatment, restore hope, and save lives. We
                 take your trust seriously and will always give you the truth in
                 your result, with accuracy and with care.”
@@ -245,7 +245,7 @@ export default function AboutPage() {
           <SectionHeader
             id="values-title"
             eyebrow="Our Values"
-            title="Quality · Accuracy · Care"
+            title="Quality · Accuracy · Compassionate Care"
             description={
               <>
                 The standards John Ugwu Benjamin brings to <strong>DexMedix</strong>{" "}
@@ -289,19 +289,17 @@ export default function AboutPage() {
       {/* Expertise and professional qualifications */}
       <Section className="bg-white" ariaLabelledBy="expertise-title">
         <Container>
-          <SectionHeader
-            id="expertise-title"
-            eyebrow="Clinical expertise"
-            title="Specialist knowledge,"
-            accent="carefully applied"
-            description="John's clinical practice spans chemical pathology and a broad range of diagnostic disciplines."
-          />
+          <Reveal className="mb-10 flex justify-center">
+            <h2 id="expertise-title" className="m-0 text-base font-normal tracking-normal">
+              <Badge tone="amber">Clinical Professional Expertise</Badge>
+            </h2>
+          </Reveal>
           <div className="mt-10 grid gap-10 lg:grid-cols-2">
             <Reveal>
               <h3 className="font-heading text-xl font-extrabold text-navy-950">
-                Areas of expertise
+                Areas of Professional Expertise
               </h3>
-              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+              <ul className="mt-5 grid gap-3">
                 {expertise.map((item) => (
                   <li key={item} className="flex items-start gap-3 rounded-2xl bg-cloud-100 p-4 text-sm leading-relaxed text-navy-700">
                     <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-crimson-700" aria-hidden="true" />

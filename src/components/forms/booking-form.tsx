@@ -471,7 +471,7 @@ export function BookingForm({
             </select>
             <FieldError message={errors.preferredTime?.message} />
             <p className="mt-1.5 text-xs text-navy-400">
-              Mon–Fri 8:00 AM – 6:00 PM · Sat 9:00 AM – 3:00 PM · Closed Sundays
+              Mon–Fri 7:00 AM – 9:00 PM · Sat 7:00 AM – 6:00 PM · Closed Sundays
             </p>
           </div>
 

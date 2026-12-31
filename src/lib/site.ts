@@ -14,8 +14,8 @@ export const site = {
   email: "dexmedix@gmail.com",
   notifyEmail: process.env.NOTIFY_EMAIL || "dexmedix@gmail.com",
   openingHours: [
-    { day: "Monday – Friday", hours: "8:00 AM – 6:00 PM", short: "Mon-Fri" },
-    { day: "Saturday", hours: "9:00 AM – 3:00 PM", short: "Sat" },
+    { day: "Monday – Friday", hours: "7:00 AM – 9:00 PM", short: "Mon-Fri" },
+    { day: "Saturday", hours: "7:00 AM – 6:00 PM", short: "Sat" },
     { day: "Sunday", hours: "Closed", short: "Sun" },
   ],
   nav: [

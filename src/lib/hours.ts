@@ -3,8 +3,8 @@ import { site } from "@/lib/site";
 export type Slot = { value: string; label: string };
 
 /** Opening hours used by the booking form and server validation. */
-const WEEKDAY = { open: 8 * 60, close: 18 * 60 }; // Mon–Fri 08:00–18:00
-const SATURDAY = { open: 9 * 60, close: 15 * 60 }; // Sat 09:00–15:00
+const WEEKDAY = { open: 7 * 60, close: 21 * 60 }; // Mon–Fri 07:00–21:00
+const SATURDAY = { open: 7 * 60, close: 18 * 60 }; // Sat 07:00–18:00
 const SLOT_MINUTES = 30;
 const LAST_SLOT_LEAD_MINUTES = 30; // last appointment starts 30 min before close
 

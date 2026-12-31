@@ -14,6 +14,12 @@ const MAX_INCLUSIONS = 6;
 export function TestPackages({ packages }: { packages: Pkg[] }) {
   if (packages.length === 0) return null;
 
+  const packagePriority = (slug: string) =>
+    slug === "mens-health" ? 0 : slug === "womens-health" ? 1 : 2;
+  const orderedPackages = [...packages].sort(
+    (a, b) => packagePriority(a.slug) - packagePriority(b.slug)
+  );
+
   return (
     <Section id="packages" ariaLabelledBy="packages-title" className="overflow-hidden bg-blush-100">
       {/* soft mesh accent */}
@@ -45,7 +51,7 @@ export function TestPackages({ packages }: { packages: Pkg[] }) {
         />
 
         <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-          {packages.map((pkg, i) => {
+          {orderedPackages.map((pkg, i) => {
             const popular = pkg.slug === POPULAR_SLUG;
             return (
               <Reveal key={pkg.slug} delay={i * 70} className={popular ? "xl:-mt-6" : undefined}>

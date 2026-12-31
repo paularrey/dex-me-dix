@@ -274,7 +274,7 @@ export function ServicesClient({ services }: { services: Service[] }) {
                         ))}
                       </ul>
 
-                      <div className="flex items-center justify-between border-t border-navy-100 px-6 py-4 sm:px-7 md:mt-auto">
+                      <div className="mt-auto flex items-center justify-between border-t border-navy-100 px-6 py-4 sm:px-7">
                         <span className="text-xs font-bold uppercase tracking-[0.14em] text-navy-400">
                           {service.tests.length}{" "}
                           {service.tests.length === 1 ? "test" : "tests"}{" "}

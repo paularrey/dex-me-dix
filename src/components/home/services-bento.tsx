@@ -33,9 +33,8 @@ export function ServicesBento({ services }: { services: Service[] }) {
         <SectionHeader
           id="services-title"
           eyebrow="Our Services"
-          title="Six departments,"
-          accent="one standard"
-          description="Every test is run on validated platforms and double-checked before release — whether it's a routine panel or advanced genetics."
+          title="Our Services"
+          className="[&_h2]:sr-only"
           action={
             <Link
               href="/services"

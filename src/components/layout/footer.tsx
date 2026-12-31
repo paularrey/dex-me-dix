@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
 import { site } from "@/lib/site";
 import { CurrentYear } from "@/components/ui/current-year";
 import { Container } from "@/components/ui/container";
@@ -98,9 +98,9 @@ export function Footer() {
               <li className="flex gap-3">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-crimson-400" aria-hidden="true" />
                 <span>
-                  Mon–Fri 8:00 AM – 6:00 PM
+                  Mon–Fri 7:00 AM – 9:00 PM
                   <br />
-                  Sat 9:00 AM – 3:00 PM · Sun closed
+                  Sat 7:00 AM – 6:00 PM · Sun closed
                 </span>
               </li>
             </ul>
@@ -180,9 +180,32 @@ export function Footer() {
           <p>
             © <CurrentYear /> {site.name} Diagnostics. All rights reserved.
           </p>
-          <p className="font-semibold uppercase tracking-[0.12em] text-navy-300">
-            Powered by Echelon Technologies
-          </p>
+          <div className="space-y-2 text-center">
+            <p className="font-semibold uppercase tracking-[0.12em] text-navy-300">
+              Powered by Echelon Technologies
+            </p>
+            <p className="text-[11px] text-navy-400">
+              Need a website built? Contact Paul:
+            </p>
+            <div className="flex flex-col items-center gap-x-4 gap-y-1.5 text-[11px] tracking-normal text-navy-400 sm:flex-row">
+              <a
+                href="mailto:paulmichaelomega@gmail.com"
+                className="inline-flex items-center gap-1.5 transition hover:text-white"
+              >
+                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                paulmichaelomega@gmail.com
+              </a>
+              <a
+                href="https://wa.me/2349010733157"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 transition hover:text-white"
+              >
+                <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                +234 901 073 3157
+              </a>
+            </div>
+          </div>
           <p className="flex items-center gap-4">
             <Link href="/privacy" className="transition hover:text-white">Privacy Policy</Link>
             <Link href="/terms" className="transition hover:text-white">Terms &amp; Conditions</Link>

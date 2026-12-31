@@ -57,16 +57,16 @@ export function Navbar() {
             aria-label={`${site.name} home`}
           >
             <Image
-              src={site.logo}
+              src="/images/dexmedix-shield-transparent.png"
               alt=""
-              width={scrolled ? 34 : 40}
-              height={scrolled ? 34 : 40}
-              className="transition-all duration-300"
+              width={36}
+              height={36}
+              className="h-9 w-9 object-contain shrink-0 select-none"
               priority
             />
             <span className="leading-none">
-              <span className="block font-heading text-[1.05rem] font-extrabold tracking-tight text-navy-950">
-                {site.name}
+              <span className="block font-heading text-lg font-extrabold tracking-tight text-blue-800 sm:text-xl">
+                {site.name.toUpperCase()}
               </span>
               <span className="mt-0.5 block text-[9px] font-bold uppercase tracking-[0.22em] text-crimson-700">
                 Diagnostics

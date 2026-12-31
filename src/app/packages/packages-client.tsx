@@ -44,9 +44,9 @@ export function PackagesClient({
         <Container>
           <SectionHeader
             align="center"
-            eyebrow="Best value"
-            title="One visit,"
-            accent="everything included"
+            eyebrow="Cost Friendly and Affordable"
+            title="One Visit,"
+            accent="Pay Less For More"
             description="Every bundle covers every test on its list — one clear report, no hidden charges. Book in two minutes and settle at the lab when you arrive."
           />
 
