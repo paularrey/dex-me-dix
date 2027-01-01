@@ -157,7 +157,8 @@ export default function AboutPage() {
                     Best Graduating Student
                   </h3>
                   <p className="mt-1 text-sm leading-snug text-navy-600">
-                    Clinical Chemical Pathology · Ebonyi State University
+                    Clinical Chemical Pathology Department - Ebonyi State
+                    University
                   </p>
                 </div>
               </div>
@@ -186,11 +187,20 @@ export default function AboutPage() {
                 result is handled with care and integrity.
               </p>
               <blockquote className="mt-6 border-l-4 border-crimson-600 pl-5 font-heading text-lg font-semibold leading-relaxed text-navy-800">
-                “At <strong>DEXMEDIX</strong>, we don&apos;t just run tests! We
-                don&apos;t just want you well! WE WANT YOU WHOLE! We provide
-                answers that guide treatment, restore hope, and save lives. We
-                take your trust seriously and will always give you the truth in
-                your result, with accuracy and with care.”
+                <p>
+                  At <strong>DEXMEDIX</strong>,
+                  <br />
+                  We don&apos;t just run tests!
+                  <br />
+                  We don&apos;t just want you well!
+                  <br />
+                  WE WANT YOU WHOLE!
+                </p>
+                <p className="mt-4">
+                  We provide answers that guide treatment, restore hope, and
+                  save lives. We take your trust seriously and will always give
+                  you the truth in your result, with accuracy and with care.
+                </p>
                 <cite className="mt-3 block font-sans text-sm font-bold not-italic text-crimson-700">
                   John Ugwu Benjamin, CEO/MD
                 </cite>
@@ -200,6 +210,51 @@ export default function AboutPage() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </ButtonLink>
             </Reveal>
+          </div>
+        </Container>
+      </Section>
+
+      {/* DexMedix team and launch photos */}
+      <Section className="bg-cloud-100" ariaLabelledBy="team-photos-title">
+        <Container>
+          <SectionHeader
+            id="team-photos-title"
+            eyebrow="Our people and milestones"
+            title="The DexMedix team"
+            accent="in Makurdi"
+            description="Meet the licensed, certified and proficient medical professionals of DexMedix Diagnostics and see moments from our official launch and grand opening."
+          />
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <figure className="overflow-hidden rounded-[2rem] bg-white shadow-card">
+              <div className="relative aspect-[4/5]">
+                <Image
+                  src="/images/dexmedix-licensed-medical-team.png"
+                  alt="DexMedix team of licensed, certified and proficient medical professionals outside the diagnostics centre in Makurdi"
+                  fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="p-5 text-sm font-bold leading-relaxed text-navy-800">
+                DEXMEDIX TEAM OF LICENSED, CERTIFIED AND PROFICIENT MEDICAL
+                PROFESSIONALS.
+              </figcaption>
+            </figure>
+            <figure className="overflow-hidden rounded-[2rem] bg-white shadow-card">
+              <div className="relative aspect-[4/5]">
+                <Image
+                  src="/images/dexmedix-official-opening-ceremony.png"
+                  alt="DexMedix Diagnostics official launch and grand opening ceremony in Makurdi, Benue State"
+                  fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="p-5 text-sm font-bold leading-relaxed text-navy-800">
+                OFFICIAL LAUNCH AND GRAND OPENING CEREMONY DAY OF DEXMEDIX
+                DIAGNOSTICS.
+              </figcaption>
+            </figure>
           </div>
         </Container>
       </Section>

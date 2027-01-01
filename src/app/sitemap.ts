@@ -9,18 +9,33 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "",
     "/about",
     "/services",
+    "/dna-paternity-testing",
     "/packages",
     "/book",
     "/contact",
     "/faqs",
     "/privacy",
     "/terms",
-  ].map((path) => ({
-    url: `${base}${path}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: path === "" ? 1 : 0.7,
-  }));
+  ].map((path) => {
+    const imagesByPath: Record<string, string[]> = {
+      "/about": [
+        `${base}/images/dexmedix-licensed-medical-team.png`,
+        `${base}/images/dexmedix-official-opening-ceremony.png`,
+      ],
+      "/services": [`${base}/images/dexmedix-services-flyer.png`],
+      "/dna-paternity-testing": [
+        `${base}/images/dna-paternity-testing-benue.png`,
+      ],
+    };
+
+    return {
+      url: `${base}${path}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: path === "" ? 1 : 0.7,
+      ...(imagesByPath[path] ? { images: imagesByPath[path] } : {}),
+    };
+  });
 
   const [services, packages] = await Promise.all([
     getAllServices(),

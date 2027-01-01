@@ -45,7 +45,7 @@ export function Hero() {
               <h5 className="mt-2 text-center text-5xl font-extrabold tracking-tight text-blue-800 sm:text-left sm:text-6xl lg:text-[80px] lg:leading-none">
                 DEXMEDIX
               </h5>
-              <p className="mt-0.5 text-center text-xs font-bold uppercase tracking-[0.24em] text-[#B91C2E] sm:text-left">
+              <p className="mt-1 text-center text-2xl font-bold uppercase tracking-[0.32em] text-[#B91C2E] sm:text-left sm:text-3xl md:text-4xl">
                 Diagnostics
               </p>
             </motion.div>
@@ -63,13 +63,10 @@ export function Hero() {
 
             <motion.p
               variants={reduce ? undefined : item}
-              className="mt-4 font-heading text-xl font-extrabold tracking-tight text-[#0B1633] sm:mt-5 sm:text-2xl"
+              className="mt-4 font-heading text-xl font-extrabold tracking-tight sm:mt-5 sm:text-2xl"
             >
-              <span className="inline-block border-b-2 border-blue-200 pb-1 text-blue-800">
-                Wellness{" "}
-                <span className="font-serif font-semibold italic text-[#B91C2E]">
-                  And Wholeness
-                </span>
+              <span className="inline-block border-b-2 border-[#B91C2E]/40 pb-1 font-serif font-semibold italic text-[#B91C2E]">
+                Wellness And Wholeness
               </span>
             </motion.p>
 
@@ -79,9 +76,10 @@ export function Hero() {
             >
               <p>
                 <strong className="font-bold text-[#0B1633]">DEXMEDIX DIAGNOSTICS LTD</strong>{" "}
-                is a modern medical laboratory diagnostic facility equipped with standard
-                equipment and cutting-edge technology, committed to delivering accurate,
-                reliable, and dependable results.
+                is a registered modern medical laboratory diagnostic facility
+                equipped with standard equipments and cutting-edge technology,
+                committed to delivering accurate, reliable, and dependable
+                results.
               </p>
               <p>
                 Founded by{" "}
@@ -92,10 +90,10 @@ export function Hero() {
                 proper treatment.
               </p>
               <p>
-                Because we believe no patient should be treated blindly.{" "}
-                <strong className="font-bold text-[#0B1633]">
-                  Diagnosis must come before medications.
-                </strong>
+                Because we believe no patient should be treated blindly.
+              </p>
+              <p className="font-bold text-[#0B1633]">
+                Diagnosis must come before medications.
               </p>
             </motion.div>
 
